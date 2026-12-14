@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>INORG &amp; ORG CHEM Question Bank &amp; Exam Simulator</title>
+
+  <!-- iOS Safari Web App / Add to Home Screen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="INORG Sim" />
+  <meta name="theme-color" content="#0f4c5c" />
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#0f4c5c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Sticky Top App Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-brand-900 text-white flex items-center justify-center font-extrabold text-xs shadow-sm tracking-tight">
+          CHM+
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight tracking-tight">
+            INORG &amp; ORG CHEM <span class="text-brand-600">Question Bank &amp; Simulator</span>
+          </h1>
+          <p class="text-[11px] text-slate-500 font-medium">
+            Shuffle · Add · Edit · Replace · Offline PWA
+          </p>
+        </div>
+      </div>
+
+      <!-- Top Action Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="btnOpenManage" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-200 transition flex items-center gap-1.5">
+          <span>+ Manage Bank</span>
+          <span id="totalBankBadge" class="px-1.5 py-0.5 text-[11px] rounded-md bg-brand-700 text-white font-bold">135</span>
+        </button>
+
+        <button id="btnOpenResetMenu" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition flex items-center gap-1.5">
+          <span>↻ Shuffle / Reset</span>
+        </button>
+
+        <button id="btnToggleNav" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5 border border-slate-200">
+          <span>Grid</span>
+          <span id="navBadge" class="px-1.5 py-0.5 text-[11px] rounded-md bg-slate-800 text-white font-bold">0/135</span>
+        </button>
+
+        <button id="btnDownloadApp" type="button" title="Download standalone HTML file with your custom questions"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition hidden md:inline-flex items-center gap-1.5">
+          <span>Save HTML</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-100">
+      <div id="topProgressBar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-4">
+
+    <!-- Filter, Subset Size & Mode Strip -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+        <!-- Module Filter -->
+        <div class="md:col-span-5">
+          <label for="moduleFilter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            Module / Topic Filter
+          </label>
+          <select id="moduleFilter"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+            <option value="ALL">All Topics (Complete 135-Item Bank)</option>
+            <option value="1">Topic 1: Matter, Atoms, Bonding &amp; Scientific Method</option>
+            <option value="2">Topic 2: Measurement, Unit Conversions &amp; Sig Figs</option>
+            <option value="3">Topic 3: Acids, Bases, pH Calculations &amp; Salts</option>
+            <option value="4">Topic 4: Intro to Organic Chem (Alkanes, Alkenes &amp; Alkynes)</option>
+            <option value="5">Topic 5: Cycloalkanes (Structure &amp; IUPAC Naming)</option>
+            <option value="6">Topic 6: Alcohols, Phenols &amp; Ethers</option>
+            <option value="7">Topic 7: Aldehydes &amp; Ketones</option>
+            <option value="8">Topic 8: Carboxylic Acids &amp; Esters</option>
+            <option value="9">Topic 9: Amines &amp; Amides</option>
+            <option value="FLAGGED">★ Flagged Items Only</option>
+            <option value="MISSED">✕ Incorrect Items Only</option>
+          </select>
+        </div>
+
+        <!-- Session Length / Subset -->
+        <div class="md:col-span-3">
+          <label for="subsetSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            Session Size
+          </label>
+          <select id="subsetSelect"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+            <option value="ALL">All Matching Items</option>
+            <option value="25">Quick Drill (25 Items)</option>
+            <option value="50">Half Mock (50 Items)</option>
+            <option value="100">Full Exam Sim (100 Items)</option>
+          </select>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="md:col-span-4">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            Simulator Mode
+          </span>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button id="modeStudy" type="button"
+              class="py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-brand-900 shadow-sm">
+              Instant Study
+            </button>
+            <button id="modeExam" type="button"
+              class="py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+              Timed Exam
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Stats & Search Bar -->
+      <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <span class="font-semibold text-slate-600">
+            Answered: <strong id="statAnswered" class="text-slate-900">0</strong> / <span id="statTotal">135</span>
+          </span>
+          <span id="statScoreWrap" class="font-semibold text-slate-600">
+            Score: <strong id="statCorrect" class="text-emerald-600">0</strong>
+            (<span id="statPercent" class="font-bold text-slate-800">0%</span>)
+          </span>
+          <span class="font-semibold text-slate-600">
+            Flagged: <strong id="statFlagged" class="text-amber-600">0</strong>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+          <div id="examTimerWrap" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-mono font-bold text-xs">
+            <span>⏱</span>
+            <span id="examTimerDisplay">00:00</span>
+          </div>
+
+          <button id="btnSubmitExam" type="button"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-900 hover:bg-brand-800 text-white shadow-sm transition">
+            Score Summary
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Question Navigator Grid -->
+    <section id="navigatorPanel" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-extrabold text-slate-800">Session Question Grid (Tap to Jump)</h2>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300 inline-block"></span> Unanswered</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-brand-600 inline-block"></span> Selected</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Correct</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Incorrect</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Flagged</span>
+        </div>
+      </div>
+      <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-12 gap-1.5 max-h-60 overflow-y-auto pr-1">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="questionCard" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="qNumberBadge" class="px-3 py-1 rounded-xl bg-brand-900 text-white text-xs sm:text-sm font-extrabold">
+            Question 1 of 135
+          </span>
+          <span id="qModuleTag" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+            Topic 1 · Matter &amp; Atoms
+          </span>
+          <span id="qCustomTag" class="hidden px-2 py-0.5 rounded-lg bg-purple-100 text-purple-800 text-[11px] font-bold">
+            Edited / Custom
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="btnQuickEditCurrent" type="button" title="Edit or replace this question"
+            class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
+            ✎ Edit
+          </button>
+          <button id="btnFlagQuestion" type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-600 transition flex items-center gap-1">
+            <span id="flagIcon">☆</span>
+            <span id="flagText">Flag</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Stem -->
+      <div class="space-y-4">
+        <h2 id="qStem" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+          Loading question...
+        </h2>
+
+        <!-- Options List -->
+        <div id="optionsContainer" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Rationale Box -->
+      <div id="rationaleBox" class="hidden rounded-2xl p-4 border text-sm leading-relaxed space-y-1.5">
+        <div class="flex items-center gap-2 font-extrabold" id="rationaleHeader"></div>
+        <p id="rationaleText" class="text-slate-700"></p>
+      </div>
+
+      <!-- Bottom Navigation Buttons -->
+      <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+        <button id="btnPrev" type="button"
+          class="px-4 py-3 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 transition">
+          ← Previous
+        </button>
+
+        <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">
+          Swipe left/right on mobile or use ← / → arrow keys
+        </span>
+
+        <button id="btnNext" type="button"
+          class="px-5 py-3 rounded-xl text-sm font-bold bg-brand-900 hover:bg-brand-800 text-white shadow-sm transition">
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- Results & Score Breakdown Section -->
+    <section id="resultsSection" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Performance Report</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">INORG &amp; ORG CHEM Simulator Summary</h2>
+          <p id="resultSubtitle" class="text-sm text-slate-500 mt-1">Breakdown across active session topics</p>
+        </div>
+
+        <div class="flex items-center gap-4 bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200">
+          <div class="text-center">
+            <div id="resScoreFraction" class="text-2xl font-extrabold text-brand-900">0 / 135</div>
+            <div class="text-[11px] font-bold uppercase text-slate-500">Raw Score</div>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="resPercentage" class="text-2xl font-extrabold text-emerald-600">0%</div>
+            <div id="resRatingBadge" class="text-[11px] font-bold uppercase text-slate-500">Passing Benchmark: 75%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide">Score Breakdown by Topic</h3>
+        <div id="moduleBreakdownList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <button id="btnBackToQuestions" type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-900 hover:bg-brand-800 text-white transition">
+          Review Questions &amp; Rationales
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnFilterMissed" type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+            Review Incorrect Items Only
+          </button>
+          <button id="btnShuffleFromResults" type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">
+            ↻ Reset &amp; Shuffle New Run
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: SHUFFLE & RESET OPTIONS                                        -->
+  <!-- ======================================================================= -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-900">Shuffle &amp; Reset Options</h3>
+        <button type="button" id="closeResetModal" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-500 leading-relaxed">
+        Choose how you want to reset or randomize your current session. Your custom/edited questions stay safe in your bank.
+      </p>
+
+      <div class="space-y-2.5">
+        <button id="actResetAndShuffleAll" type="button"
+          class="w-full text-left p-3.5 rounded-xl border-2 border-brand-600 bg-brand-50 hover:bg-brand-100 transition">
+          <div class="text-sm font-extrabold text-brand-950">↻ Reset &amp; Shuffle Everything (Recommended)</div>
+          <div class="text-xs text-brand-800 mt-0.5">Clears all answers, resets timer, and randomizes both question order AND A/B/C/D choices.</div>
+        </button>
+
+        <button id="actShuffleChoicesOnly" type="button"
+          class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
+          <div class="text-sm font-bold text-slate-900">⇄ Shuffle A/B/C/D Choices Only</div>
+          <div class="text-xs text-slate-500 mt-0.5">Randomizes option positions across all questions while keeping your current progress.</div>
+        </button>
+
+        <button id="actResetAnswersOnly" type="button"
+          class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
+          <div class="text-sm font-bold text-slate-900">⟲ Reset Answers Only (Keep Order)</div>
+          <div class="text-xs text-slate-500 mt-0.5">Clears your selected answers and score without changing question order.</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: MANAGE QUESTION BANK (ADD / EDIT / REPLACE / IMPORT / EXPORT)  -->
+  <!-- ======================================================================= -->
+  <div id="manageModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Manage Question Bank</h3>
+          <p class="text-xs text-slate-500">Add new questions, edit or replace existing items, or import/export JSON sets</p>
+        </div>
+        <button type="button" id="closeManageModal" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm">
+          Done ✕
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="px-5 pt-3 bg-white border-b border-slate-200 flex flex-wrap gap-2">
+        <button type="button" id="tabAddEdit"
+          class="px-4 py-2 text-xs sm:text-sm font-extrabold border-b-2 border-brand-700 text-brand-900">
+          + Add / Edit Question
+        </button>
+        <button type="button" id="tabBrowseBank"
+          class="px-4 py-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+          Browse &amp; Replace Existing (<span id="tabBankCount">135</span>)
+        </button>
+        <button type="button" id="tabImportExport"
+          class="px-4 py-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+          Import / Export / Restore
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+
+        <!-- TAB 1: ADD / EDIT FORM -->
+        <form id="questionEditorForm" class="space-y-4">
+          <div id="editingBanner" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-900" id="editingBannerText">Editing Question #1</span>
+            <button type="button" id="btnCancelEditMode" class="text-xs font-extrabold text-amber-800 underline">
+              Switch to Add New Question
+            </button>
+          </div>
+
+          <input type="hidden" id="editQuestionId" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="inpModule" class="block text-xs font-bold text-slate-700 mb-1">Course Topic</label>
+              <select id="inpModule" required
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800">
+                <option value="1">Topic 1 · Matter, Atoms, Bonding &amp; Scientific Method</option>
+                <option value="2">Topic 2 · Measurement, Unit Conversions &amp; Sig Figs</option>
+                <option value="3">Topic 3 · Acids, Bases, pH Calculations &amp; Salts</option>
+                <option value="4">Topic 4 · Intro to Organic Chem (Alkanes, Alkenes &amp; Alkynes)</option>
+                <option value="5">Topic 5 · Cycloalkanes (Structure &amp; IUPAC Naming)</option>
+                <option value="6">Topic 6 · Alcohols, Phenols &amp; Ethers</option>
+                <option value="7">Topic 7 · Aldehydes &amp; Ketones</option>
+                <option value="8">Topic 8 · Carboxylic Acids &amp; Esters</option>
+                <option value="9">Topic 9 · Amines &amp; Amides</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <p class="text-xs text-slate-500">
+                Select the radio button next to the <strong>correct answer</strong> below.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <label for="inpPrompt" class="block text-xs font-bold text-slate-700 mb-1">Question Prompt</label>
+            <textarea id="inpPrompt" rows="3" required placeholder="Type your question stem here..."
+              class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900 focus:ring-2 focus:ring-brand-600 focus:outline-none"></textarea>
+          </div>
+
+          <!-- 4 Options -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-bold text-slate-700">Answer Choices (Mark Correct Answer)</label>
+
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="correctOpt" value="0" checked class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span class="w-6 text-xs font-extrabold text-slate-600">A.</span>
+              <input type="text" id="inpOpt0" required placeholder="Option A text"
+                class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="correctOpt" value="1" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span class="w-6 text-xs font-extrabold text-slate-600">B.</span>
+              <input type="text" id="inpOpt1" required placeholder="Option B text"
+                class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="correctOpt" value="2" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span class="w-6 text-xs font-extrabold text-slate-600">C.</span>
+              <input type="text" id="inpOpt2" required placeholder="Option C text"
+                class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="correctOpt" value="3" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span class="w-6 text-xs font-extrabold text-slate-600">D.</span>
+              <input type="text" id="inpOpt3" required placeholder="Option D text"
+                class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inpRationale" class="block text-xs font-bold text-slate-700 mb-1">Rationale / Explanation</label>
+            <textarea id="inpRationale" rows="2" placeholder="Explain why the correct answer is right..."
+              class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900 focus:ring-2 focus:ring-brand-600 focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="submit" id="btnSaveQuestionForm"
+              class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-brand-900 hover:bg-brand-800 text-white shadow-sm transition">
+              Save Question to Bank
+            </button>
+          </div>
+        </form>
+
+        <!-- TAB 2: BROWSE & REPLACE EXISTING QUESTIONS -->
+        <div id="browseBankPane" class="hidden space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="bankSearchInput" placeholder="Search questions by keyword (e.g., sig figs, pH, aldehyde, amide)..."
+              class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+            <select id="bankModFilter" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold">
+              <option value="ALL">All Topics</option>
+              <option value="1">Topic 1</option>
+              <option value="2">Topic 2</option>
+              <option value="3">Topic 3</option>
+              <option value="4">Topic 4</option>
+              <option value="5">Topic 5</option>
+              <option value="6">Topic 6</option>
+              <option value="7">Topic 7</option>
+              <option value="8">Topic 8</option>
+              <option value="9">Topic 9</option>
+            </select>
+          </div>
+
+          <div id="bankListContainer" class="space-y-2 max-h-[52vh] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: IMPORT / EXPORT / RESTORE -->
+        <div id="importExportPane" class="hidden space-y-5">
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5">
+            <h4 class="text-sm font-extrabold text-slate-900">1. Export Current Question Bank (JSON)</h4>
+            <p class="text-xs text-slate-600">Download your entire question bank (including any questions you added or replaced) so you can back it up or share it with classmates.</p>
+            <button type="button" id="btnExportJson"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-900 hover:bg-brand-800 text-white transition">
+              Download Question Bank (.json)
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5">
+            <h4 class="text-sm font-extrabold text-slate-900">2. Import Questions from JSON</h4>
+            <p class="text-xs text-slate-600">Paste JSON array of questions (format: <code>[{"mod":1,"q":"...","opts":["A","B","C","D"],"ans":0,"rat":"..."}]</code>) or upload a <code>.json</code> file.</p>
+            <input type="file" id="importJsonFile" accept=".json,application/json" class="block text-xs text-slate-600" />
+            <textarea id="importJsonText" rows="4" placeholder='[{"mod": 1, "q": "Sample question?", "opts": ["Choice A", "Choice B", "Choice C", "Choice D"], "ans": 0, "rat": "Explanation"}]'
+              class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-mono"></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btnImportAppend"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                + Append to Current Bank
+              </button>
+              <button type="button" id="btnImportReplaceAll"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition">
+                ⇄ Replace Entire Bank
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-rose-200 bg-rose-50/70 space-y-2.5">
+            <h4 class="text-sm font-extrabold text-rose-900">3. Restore Original Built-In 135 Questions</h4>
+            <p class="text-xs text-rose-800">Reverts any edits, deletions, or custom additions back to the original 135 INORG_Lec reviewer questions.</p>
+            <button type="button" id="btnRestoreDefaultBank"
+              class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+              Restore Default 135-Item Bank
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-lg">
+    Action completed
+  </div>
+
+  <!-- Custom Confirm Modal (No window.confirm / alert) -->
+  <div id="confirmBanner" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <h3 id="confirmTitle" class="text-lg font-extrabold text-slate-900">Confirm Action</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 leading-relaxed">Are you sure?</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="confirmCancel" type="button"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Cancel
+        </button>
+        <button id="confirmProceed" type="button"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="max-w-6xl w-full mx-auto px-4 py-4 text-center text-xs text-slate-400">
+    INORG &amp; ORG CHEM Question Bank &amp; Exam Simulator · Offline-First PWA · Tap <strong class="text-slate-600">Share → Add to Home Screen</strong> on iOS Safari.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // MODULE / TOPIC DEFINITIONS (ALL 9 LECTURE DECKS FROM INORG_Lec)
+    // =========================================================================
+    const MODULES = {
+      1: "Topic 1 · Matter, Atoms, Bonding & Scientific Method",
+      2: "Topic 2 · Measurement, Unit Conversions & Sig Figs",
+      3: "Topic 3 · Acids, Bases, pH Calculations & Salts",
+      4: "Topic 4 · Intro to Organic Chem (Alkanes, Alkenes & Alkynes)",
+      5: "Topic 5 · Cycloalkanes (Structure & IUPAC Naming)",
+      6: "Topic 6 · Alcohols, Phenols & Ethers",
+      7: "Topic 7 · Aldehydes & Ketones",
+      8: "Topic 8 · Carboxylic Acids & Esters",
+      9: "Topic 9 · Amines & Amides"
+    };
+
+    // =========================================================================
+    // DEFAULT 135-ITEM INORG_Lec QUESTION BANK (15 QUESTIONS PER FILE)
+    // =========================================================================
+    const DEFAULT_QUESTIONS = [
+      // --- TOPIC 1: MATTER, ATOMS, BONDING & SCIENTIFIC METHOD (15 ITEMS: 1-15) ---
+      {
+        id: 1, mod: 1,
+        q: "Which state of matter has a definite volume, is non-rigid, and takes the shape of the container it occupies?",
+        opts: ["Liquid", "Solid", "Gas", "Plasma"],
+        ans: 0,
+        rat: "Solids have fixed shape and volume, liquids have a definite volume with no specific shape, and gases have neither fixed shape nor volume."
+      },
+      {
+        id: 2, mod: 1,
+        q: "How are Bronze metal, Softdrinks, Halo-halo, and Egg Fried Rice classified among mixtures?",
+        opts: [
+          "Bronze and Softdrinks are homogeneous mixtures; Halo-halo and Egg Fried Rice are heterogeneous mixtures",
+          "All four are pure chemical compounds",
+          "Bronze and Halo-halo are homogeneous; Softdrinks and Egg Fried Rice are heterogeneous",
+          "All four are heterogeneous mixtures"
+        ],
+        ans: 0,
+        rat: "Homogeneous mixtures have a single uniform phase (bronze alloy, softdrinks), whereas heterogeneous mixtures consist of two or more visible phases (halo-halo, egg fried rice)."
+      },
+      {
+        id: 3, mod: 1,
+        q: "Which pair correctly distinguishes an Element from a Compound?",
+        opts: [
+          "Element: cannot be broken down into simpler substances by chemical means (e.g., Copper, Gold); Compound: constant composition separable into elements chemically (e.g., Water, KMnO4)",
+          "Element: variable composition; Compound: single type of atom",
+          "Element: separated by physical filtration; Compound: separated only by nuclear fission",
+          "Element: NaCl and H2O; Compound: Silver and Chlorine"
+        ],
+        ans: 0,
+        rat: "Pure substances include elements (e.g., Ag, H2, Cl2, Cu, Au) and compounds (e.g., NaCl, H2O, KMnO4, Fe2O3)."
+      },
+      {
+        id: 4, mod: 1,
+        q: "Which set lists ONLY intensive properties of matter (properties independent of the amount of substance present)?",
+        opts: [
+          "Boiling point, freezing point, density, color, conductivity, and hardness",
+          "Mass, weight, volume, length, and size",
+          "Density, mass, volume, and hardness",
+          "Color, length, boiling point, and weight"
+        ],
+        ans: 0,
+        rat: "Intensive properties (boiling point, density, color, conductivity, hardness) do not depend on sample size, unlike extensive properties (mass, volume, length)."
+      },
+      {
+        id: 5, mod: 1,
+        q: "Which of the following is a CHEMICAL property rather than a physical property?",
+        opts: [
+          "Flammability, corrosiveness, pH, and toxicity",
+          "Malleability, elasticity, and color",
+          "Density, mass, and length",
+          "Boiling point and volume"
+        ],
+        ans: 0,
+        rat: "Chemical properties describe the ability of a substance to form a new substance (flammability, corrosiveness, pH, toxicity)."
+      },
+      {
+        id: 6, mod: 1,
+        q: "Which sequence correctly identifies the following five changes as Physical (P) or Chemical (C): (1) Formation of clouds, (2) Rusting of nails, (3) Ripening of mango, (4) Crumpled paper, (5) Curdling of milk?",
+        opts: [
+          "1-P, 2-C, 3-C, 4-P, 5-C",
+          "1-C, 2-C, 3-P, 4-P, 5-C",
+          "1-P, 2-P, 3-C, 4-C, 5-P",
+          "1-C, 2-P, 3-C, 4-P, 5-P"
+        ],
+        ans: 0,
+        rat: "Cloud formation (condensation) and crumpling paper alter state/shape without new bonds (Physical); rusting, ripening, and milk curdling form new substances (Chemical)."
+      },
+      {
+        id: 7, mod: 1,
+        q: "Which subatomic particle orbits outside the dense atomic nucleus and dictates the chemical properties of an element via its valence shell?",
+        opts: ["Electron", "Proton", "Neutron", "Alpha particle"],
+        ans: 0,
+        rat: "Electrons carry a negative charge, orbit the nucleus (which holds protons and neutrons), and determine chemical reactivity via valence electrons."
+      },
+      {
+        id: 8, mod: 1,
+        q: "A sodium ion has Mass Number = 24, Atomic Number = 11, and a +1 charge (²⁴Na⁺). How many protons, neutrons, and electrons does it contain?",
+        opts: [
+          "11 protons, 13 neutrons, 10 electrons",
+          "11 protons, 12 neutrons, 11 electrons",
+          "13 protons, 11 neutrons, 10 electrons",
+          "11 protons, 13 neutrons, 12 electrons"
+        ],
+        ans: 0,
+        rat: "Protons = Atomic Number (11); Neutrons = Mass Number − Atomic Number (24 − 11 = 13); Electrons = Atomic Number − Charge (11 − (+1) = 10)."
+      },
+      {
+        id: 9, mod: 1,
+        q: "What are 'Isotopes' of an element?",
+        opts: [
+          "Atoms of the same element with the same number of protons but different numbers of neutrons",
+          "Atoms with the same mass number but different atomic numbers",
+          "Atoms that have gained or lost valence electrons to carry a net charge",
+          "Molecules composed of two different nonmetal elements"
+        ],
+        ans: 0,
+        rat: "Isotopes share the same atomic number (protons) but differ in neutron count and mass number; atomic mass is their weighted natural abundance average."
+      },
+      {
+        id: 10, mod: 1,
+        q: "According to John Dalton's Atomic Theory (1808), what occurs during a chemical reaction?",
+        opts: [
+          "Reorganization of atoms—changing how they are bound together—without creating, destroying, or changing the atoms themselves",
+          "Conversion of hydrogen atoms directly into oxygen atoms",
+          "Destruction of total mass as bonds break",
+          "Elimination of fixed whole-number atom ratios in compounds"
+        ],
+        ans: 0,
+        rat: "Dalton postulated that chemical reactions rearrange atomic bonds while preserving the identity and count of each atom."
+      },
+      {
+        id: 11, mod: 1,
+        q: "How do Homonuclear molecules differ from Heteronuclear molecules?",
+        opts: [
+          "Homonuclear molecules consist of atoms of one element (e.g., O2, H2); Heteronuclear molecules contain two or more elements (e.g., H2O, NH3)",
+          "Homonuclear molecules are held by ionic bonds; Heteronuclear molecules are held by metallic bonds",
+          "Homonuclear molecules always carry a +1 charge; Heteronuclear molecules are always neutral",
+          "Homonuclear molecules contain carbon; Heteronuclear molecules never contain carbon"
+        ],
+        ans: 0,
+        rat: "Molecules are covalently bonded groups of atoms: homonuclear (O2, H2) vs. heteronuclear (H2O, NH3)."
+      },
+      {
+        id: 12, mod: 1,
+        q: "When a neutral Chlorine atom (Cl) gains one electron, what does it become, and how does ionic bonding compare in strength to covalent bonding?",
+        opts: [
+          "It becomes a negatively charged Anion (Cl⁻); ionic bonding is much stronger than covalent bonding",
+          "It becomes a positively charged Cation (Cl⁺); covalent bonding is much stronger than ionic bonding",
+          "It remains electrically neutral; both bonds have identical strength",
+          "It becomes a polyatomic cation; ionic bonds only occur between two metals"
+        ],
+        ans: 0,
+        rat: "Gaining an electron forms a negatively charged anion (Cl⁻), which attracts cations (Na⁺) via strong electrostatic ionic bonding."
+      },
+      {
+        id: 13, mod: 1,
+        q: "What is the correct order of steps in the Scientific Method?",
+        opts: [
+          "Identify the problem → Collect data → Formulate hypothesis → Test hypothesis → Analyze results → Draw conclusions",
+          "Formulate hypothesis → Draw conclusions → Identify the problem → Collect data",
+          "Test hypothesis → Identify the problem → Analyze results → Formulate hypothesis",
+          "Draw conclusions → Collect data → Test hypothesis → Identify the problem"
+        ],
+        ans: 0,
+        rat: "The scientific method systematically moves from problem identification and data observation to hypothesis formulation, experimental testing, analysis, and conclusion."
+      },
+      {
+        id: 14, mod: 1,
+        q: "In scientific terminology, what distinguishes a 'Fact' from a 'Theory' (model)?",
+        opts: [
+          "A Fact is a statement from direct experience/observation; a Theory is a set of tested hypotheses providing an overall explanation of a natural phenomenon",
+          "A Fact is an untested guess; a Theory is a single raw measurement",
+          "A Fact can never be observed; a Theory requires zero experimental testing",
+          "They are identical terms"
+        ],
+        ans: 0,
+        rat: "Facts come from direct empirical observation, whereas theories integrate multiple tested hypotheses to explain natural phenomena."
+      },
+      {
+        id: 15, mod: 1,
+        q: "Approximately what is the diameter of a single atom, and what instrument is required to visualize it?",
+        opts: [
+          "About 10 nanometers (or sub-nanometer scale), visible only using an electron microscope",
+          "About 10 millimeters, visible with a standard compound light microscope",
+          "About 1 micrometer, visible with the naked eye",
+          "About 100 centimeters, measurable with a standard ruler"
+        ],
+        ans: 0,
+        rat: "Atoms are extremely tiny (~10 nm scale in lecture notes) and require electron microscopy rather than optical microscopes."
+      },
+
+      // --- TOPIC 2: MEASUREMENT, UNIT CONVERSIONS & SIG FIGS (15 ITEMS: 16-30) ---
+      {
+        id: 16, mod: 2,
+        q: "Which pairing correctly matches physical quantities to their standard SI (Metric) vs. English units?",
+        opts: [
+          "Length: meter (SI) vs. inch/foot/mile (English); Mass: kilogram (SI) vs. pound/ounce (English); Temperature: Kelvin (SI) vs. Fahrenheit/Rankine (English)",
+          "Length: foot (SI) vs. meter (English); Temperature: Celsius (SI) vs. Kelvin (English)",
+          "Volume: gallon (SI) vs. cubic meter (English); Luminous intensity: lumen (SI) vs. candela (English)",
+          "Mass: slug (SI) vs. gram (English); Time: hour (SI) vs. second (English)"
+        ],
+        ans: 0,
+        rat: "SI base/standard units include meter (length), kilogram (mass), second (time), Kelvin (temperature), and candela (luminous intensity)."
+      },
+      {
+        id: 17, mod: 2,
+        q: "Which of the following is an SI DERIVED unit rather than an irreducible SI base unit?",
+        opts: [
+          "Force (kg·m/s²), Density (kg/m³), and Velocity (m/s)",
+          "Second (s)",
+          "Kelvin (K)",
+          "Candela (cd)"
+        ],
+        ans: 0,
+        rat: "Derived units (volume m³, density kg/m³, velocity m/s, acceleration m/s², force kg·m/s²) are mathematical combinations of SI base units."
+      },
+      {
+        id: 18, mod: 2,
+        q: "What are the metric prefix multipliers for 'kilo-', 'centi-', 'micro-', and 'nano-'?",
+        opts: [
+          "kilo = 10³; centi = 10⁻²; micro = 10⁻⁶; nano = 10⁻⁹",
+          "kilo = 10²; centi = 10⁻³; micro = 10⁻⁹; nano = 10⁻⁶",
+          "kilo = 10⁶; centi = 10⁻¹; micro = 10⁻³; nano = 10⁻¹²",
+          "kilo = 10³; centi = 10⁻⁶; micro = 10⁻²; nano = 10⁻⁹"
+        ],
+        ans: 0,
+        rat: "1 kilo = 1×10³, 1 centi = 1×10⁻², 1 micro = 1×10⁻⁶, and 1 nano = 1×10⁻⁹ base units."
+      },
+      {
+        id: 19, mod: 2,
+        q: "A microscope purchased for the laboratory has a mass of 2 kilograms. Using 1 kg = 2.20462 lbs, what is its mass in pounds?",
+        opts: ["4.41 lbs", "0.91 lbs", "2.20 lbs", "20.0 lbs"],
+        ans: 0,
+        rat: "2 kg × 2.20462 lbs/kg = 4.40924 lbs (≈ 4.41 lbs)."
+      },
+      {
+        id: 20, mod: 2,
+        q: "A physical map of Bacolod City has a scale of 1 inch : 3 kilometers. If the distance between Bacolod City Plaza and the New Government Center on the map is 1.5 inches, what is the actual distance in meters?",
+        opts: ["4,500 meters", "450 meters", "45,000 meters", "4.5 meters"],
+        ans: 0,
+        rat: "1.5 inches × (3 km / 1 inch) = 4.5 km = 4.5 × 1,000 m = 4,500 meters."
+      },
+      {
+        id: 21, mod: 2,
+        q: "A patient's urine sample has a density of 1.088 g/mL. Convert this density into kilograms per cubic meter (kg/m³) (hint: 1 g/mL = 1,000 kg/m³):",
+        opts: ["1,088 kg/m³", "1.088 kg/m³", "108.8 kg/m³", "0.001088 kg/m³"],
+        ans: 0,
+        rat: "1.088 g/mL × (1 kg / 1,000 g) × (1,000 mL / 1 L) × (1,000 L / 1 m³) = 1,088 kg/m³."
+      },
+      {
+        id: 22, mod: 2,
+        q: "Convert a temperature of 50 °C to degrees Fahrenheit (°F = 1.8 × °C + 32):",
+        opts: ["122 °F", "90 °F", "104 °F", "323 °F"],
+        ans: 0,
+        rat: "°F = (50 × 9/5) + 32 = 90 + 32 = 122 °F."
+      },
+      {
+        id: 23, mod: 2,
+        q: "Rosie can perform 10 blood analyses in 3 hours. At this rate, how many blood analyses can she complete in an 8-hour shift?",
+        opts: ["26.7 (or ~26–27 analyses)", "30 analyses", "24 analyses", "18 analyses"],
+        ans: 0,
+        rat: "(10 analyses / 3 hours) × 8 hours = 80 / 3 = 26.67 analyses."
+      },
+      {
+        id: 24, mod: 2,
+        q: "The concentration of Erythromycin in a water sample is 2.56 mg/L. Using 1 US gallon = 3.7854 L (1 L = 0.264172 gal), how many grams of antibiotic are present in 1 gallon of water?",
+        opts: ["0.00969 g (9.69 × 10⁻³ g)", "9.69 g", "0.676 g", "0.00256 g"],
+        ans: 0,
+        rat: "1 gal ÷ 0.264172 gal/L = 3.7854 L. 3.7854 L × 2.56 mg/L = 9.69 mg = 0.00969 g."
+      },
+      {
+        id: 25, mod: 2,
+        q: "When reading a standard metric ruler marked in 0.1 cm increments, you read 12.8 cm directly and estimate the next digit as 12.85 cm. How many significant figures does 12.85 cm have?",
+        opts: ["4 significant figures", "3 significant figures", "2 significant figures", "5 significant figures"],
+        ans: 0,
+        rat: "All certain digits (1, 2, 8) plus the one estimated digit (5) count as significant figures = 4 sig figs."
+      },
+      {
+        id: 26, mod: 2,
+        q: "Which rule governs LEADING zeros (e.g., in 0.00514) and CAPTIVE zeros (e.g., in 105.005) when counting significant figures?",
+        opts: [
+          "Leading zeros NEVER count (0.00514 has 3 sig figs); Captive zeros ALWAYS count (105.005 has 6 sig figs)",
+          "Both leading and captive zeros always count",
+          "Leading zeros count only after a decimal; captive zeros never count",
+          "Neither leading nor captive zeros ever count"
+        ],
+        ans: 0,
+        rat: "Leading zeros merely locate the decimal point (not significant), whereas captive zeros between nonzero digits are always significant."
+      },
+      {
+        id: 27, mod: 2,
+        q: "How many significant figures are present in 1000 (no decimal) versus 100.0 (with decimal)?",
+        opts: [
+          "1000 has 1 significant figure; 100.0 has 4 significant figures",
+          "1000 has 4 significant figures; 100.0 has 1 significant figure",
+          "Both have 4 significant figures",
+          "Both have 3 significant figures"
+        ],
+        ans: 0,
+        rat: "Trailing zeros at the right end of a number are significant ONLY if the number contains a decimal point (or is explicitly specified)."
+      },
+      {
+        id: 28, mod: 2,
+        q: "Determine the number of significant figures in each of the following: (a) 0.0073, (b) 100.020, (c) 7.90 × 10⁻³, (d) 0.0034500:",
+        opts: [
+          "(a) 2, (b) 6, (c) 3, (d) 5",
+          "(a) 5, (b) 5, (c) 2, (d) 8",
+          "(a) 2, (b) 5, (c) 3, (d) 3",
+          "(a) 4, (b) 6, (c) 4, (d) 5"
+        ],
+        ans: 0,
+        rat: "0.0073 → 2 (7,3); 100.020 → 6 (all digits significant due to decimal); 7.90×10⁻³ → 3 (7,9,0); 0.0034500 → 5 (3,4,5,0,0)."
+      },
+      {
+        id: 29, mod: 2,
+        q: "Express 0.000375 and 94,577.1 in proper standard scientific notation (one non-zero digit before the decimal):",
+        opts: [
+          "3.75 × 10⁻⁴ and 9.45771 × 10⁴",
+          "3.75 × 10⁴ and 9.45771 × 10⁻⁴",
+          "37.5 × 10⁻⁵ and 0.945771 × 10⁵",
+          "3.75 × 10⁻³ and 9.45771 × 10⁵"
+        ],
+        ans: 0,
+        rat: "Moving the decimal 4 places right gives 3.75 × 10⁻⁴; moving it 4 places left gives 9.45771 × 10⁴."
+      },
+      {
+        id: 30, mod: 2,
+        q: "Convert 200 miles per hour (mph) into meters per second (m/s) (given 1 km = 0.62137 miles, 1 km = 1,000 m, 1 hr = 3,600 s):",
+        opts: ["89.41 m/s", "321.87 m/s", "55.56 m/s", "124.27 m/s"],
+        ans: 0,
+        rat: "(200 mi / 0.62137 mi/km) × 1,000 m/km ÷ 3,600 s/hr = 321,869 m ÷ 3,600 s = 89.41 m/s."
+      },
+
+      // --- TOPIC 3: ACIDS, BASES, PH CALCULATIONS & SALTS (15 ITEMS: 31-45) ---
+      {
+        id: 31, mod: 3,
+        q: "Which combination accurately characterizes an Acid versus a Base in general chemistry?",
+        opts: [
+          "Acid: sour taste, turns blue litmus red, pH 0 to <7; Base: bitter taste, slippery texture, turns red litmus blue, pH >7 to 14",
+          "Acid: bitter taste, turns red litmus blue, pH >7; Base: sour taste, turns blue litmus red, pH <7",
+          "Acid: slippery texture, pH = 7; Base: sour taste, pH = 0",
+          "Both turn blue litmus paper green at pH 7"
+        ],
+        ans: 0,
+        rat: "Acids (pH < 7) taste sour and turn blue litmus red; bases (pH > 7) taste bitter, feel slippery, and turn red litmus blue."
+      },
+      {
+        id: 32, mod: 3,
+        q: "Which list contains ONLY Strong Acids and Strong Bases (whose ionization equilibrium lies far to the right)?",
+        opts: [
+          "HCl, H2SO4, HNO3, HBr, HClO4, NaOH, KOH, Ca(OH)2, Ba(OH)2",
+          "CH3COOH, HF, H2CO3, NH3, H3PO4",
+          "HCl, CH3COOH, NaOH, NH3",
+          "H2S, HF, H2CO3, NH4OH"
+        ],
+        ans: 0,
+        rat: "Strong acids (HCl, H2SO4, HNO3, HBr, HClO3, HI, HClO4) and strong bases (NaOH, KOH, Ca(OH)2, Ba(OH)2) dissociate nearly completely in water."
+      },
+      {
+        id: 33, mod: 3,
+        q: "Why is a pH meter preferred over litmus paper in analytical laboratory testing?",
+        opts: [
+          "Litmus paper only indicates whether a solution is acidic or basic, whereas a pH meter measures the exact numerical pH value",
+          "Litmus paper only works on solid metals",
+          "A pH meter changes color from red to blue without numbers",
+          "Litmus paper is more accurate to three decimal places than a pH meter"
+        ],
+        ans: 0,
+        rat: "Litmus paper is a qualitative acid-base indicator; a pH meter provides quantitative pH measurement."
+      },
+      {
+        id: 34, mod: 3,
+        q: "Calculate the pH of a solution whose hydrogen ion concentration [H⁺] is 2.7 × 10⁻³ mol/L:",
+        opts: ["2.57", "3.27", "11.43", "0.43"],
+        ans: 0,
+        rat: "pH = −log[H⁺] = −log(2.7 × 10⁻³) = 2.57."
+      },
+      {
+        id: 35, mod: 3,
+        q: "Substance A has an [H⁺] concentration of 6.45 × 10⁻⁸ mol/L. What is its pH, and is Substance A acidic or basic?",
+        opts: [
+          "pH = 7.19 → Basic",
+          "pH = 6.81 → Acidic",
+          "pH = 8.65 → Basic",
+          "pH = 6.45 → Acidic"
+        ],
+        ans: 0,
+        rat: "pH = −log(6.45 × 10⁻⁸) = 7.19. Because pH > 7.0, Substance A is slightly basic."
+      },
+      {
+        id: 36, mod: 3,
+        q: "An ammonia solution has an [H⁺] concentration of 4.0 × 10⁻¹² mol/L. What are its pH and pOH values?",
+        opts: [
+          "pH = 11.4 and pOH = 2.6",
+          "pH = 2.6 and pOH = 11.4",
+          "pH = 12.0 and pOH = 2.0",
+          "pH = 10.6 and pOH = 3.4"
+        ],
+        ans: 0,
+        rat: "pH = −log(4 × 10⁻¹²) = 11.4; using pH + pOH = 14, pOH = 14 − 11.4 = 2.6."
+      },
+      {
+        id: 37, mod: 3,
+        q: "A sample of factory wastewater has [H⁺] = 1.45 × 10⁻⁹ mol/L. Is the wastewater acidic or basic, and what are its pH and pOH?",
+        opts: [
+          "Basic; pH = 8.84, pOH = 5.16",
+          "Acidic; pH = 5.16, pOH = 8.84",
+          "Basic; pH = 9.16, pOH = 4.84",
+          "Neutral; pH = 7.00, pOH = 7.00"
+        ],
+        ans: 0,
+        rat: "pH = −log(1.45 × 10⁻⁹) = 8.84 (> 7, so basic); pOH = 14 − 8.84 = 5.16."
+      },
+      {
+        id: 38, mod: 3,
+        q: "What is the main limitation of the Arrhenius Acid-Base Concept?",
+        opts: [
+          "It is restricted strictly to aqueous (water) solutions where acids produce H⁺ and bases produce OH⁻",
+          "It cannot explain why HCl is an acid in water",
+          "It applies only to organic hydrocarbons",
+          "It defines bases as electron-pair acceptors"
+        ],
+        ans: 0,
+        rat: "Arrhenius theory applies only to aqueous systems producing H⁺ or OH⁻, failing to explain non-aqueous reactions or bases without OH⁻ like NH3."
+      },
+      {
+        id: 39, mod: 3,
+        q: "According to the Brønsted-Lowry Model, how are an acid and a base defined?",
+        opts: [
+          "Brønsted-Lowry Acid = proton (H⁺) donor; Brønsted-Lowry Base = proton (H⁺) acceptor",
+          "Brønsted-Lowry Acid = electron-pair donor; Brønsted-Lowry Base = electron-pair acceptor",
+          "Brønsted-Lowry Acid = hydroxide producer; Brønsted-Lowry Base = hydrogen gas producer",
+          "Brønsted-Lowry Acid = proton acceptor; Brønsted-Lowry Base = proton donor"
+        ],
+        ans: 0,
+        rat: "Brønsted-Lowry theory defines acids as H⁺ donors and bases as H⁺ acceptors, forming conjugate acid-base pairs."
+      },
+      {
+        id: 40, mod: 3,
+        q: "In the reaction NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq), identify the Brønsted-Lowry acid, base, conjugate acid, and conjugate base:",
+        opts: [
+          "NH3 = Base, H2O = Acid, NH4⁺ = Conjugate Acid, OH⁻ = Conjugate Base",
+          "NH3 = Acid, H2O = Base, NH4⁺ = Conjugate Base, OH⁻ = Conjugate Acid",
+          "NH3 = Conjugate Acid, H2O = Conjugate Base, NH4⁺ = Acid, OH⁻ = Base",
+          "NH3 = Amphoteric salt, H2O = Neutral buffer"
+        ],
+        ans: 0,
+        rat: "H2O donates a proton (acid) to become OH⁻ (conjugate base), while NH3 accepts a proton (base) to become NH4⁺ (conjugate acid)."
+      },
+      {
+        id: 41, mod: 3,
+        q: "What term describes a chemical species (such as H₂O, HCO₃⁻, or HPO₄²⁻) that can act as BOTH a Brønsted-Lowry acid and a Brønsted-Lowry base?",
+        opts: ["Amphoteric", "Isotopic", "Aliphatic", "Aromatic"],
+        ans: 0,
+        rat: "Amphoteric species can either donate or accept a proton depending on the reacting partner."
+      },
+      {
+        id: 42, mod: 3,
+        q: "Under G.N. Lewis's Acid-Base Model (1920s), how are Lewis Acids and Lewis Bases defined?",
+        opts: [
+          "Lewis Acid = electron-pair acceptor (e.g., H⁺, Fe²⁺, Al³⁺, AlCl3); Lewis Base = electron-pair donor (e.g., Cl⁻, OH⁻, H2O, NH3)",
+          "Lewis Acid = electron-pair donor; Lewis Base = electron-pair acceptor",
+          "Lewis Acid = proton donor; Lewis Base = hydroxide donor",
+          "Lewis Acid = neutral salt; Lewis Base = noble gas"
+        ],
+        ans: 0,
+        rat: "Lewis theory generalizes acid-base reactions to coordinate covalent bond formation: electron-pair acceptors (acids) + electron-pair donors (bases)."
+      },
+      {
+        id: 43, mod: 3,
+        q: "What is a 'Salt' in chemistry, and what products are formed in a classic neutralization reaction between H₂SO₄ and Ca(OH)₂?",
+        opts: [
+          "An electrically neutral ionic compound of cations and anions; products are 2 H2O + CaSO4",
+          "A covalent gas; products are H2 + CaO",
+          "A strong acid; products are H2O2 + CaS",
+          "A buffer solution; products are CaH2 + SO3"
+        ],
+        ans: 0,
+        rat: "Neutralization of an acid and a base produces water and an ionic salt: H2SO4 + Ca(OH)2 → 2H2O + CaSO4."
+      },
+      {
+        id: 44, mod: 3,
+        q: "Will an aqueous solution of the salt formed from HF (weak acid) + KOH (strong base) → KF + H₂O have an acidic, basic, or neutral pH?",
+        opts: [
+          "Basic (pH > 7), because salts of a strong base and weak acid hydrolyze in water",
+          "Neutral (pH = 7), because all salts are neutral",
+          "Acidic (pH < 7), because F⁻ donates protons",
+          "pH = 0, because KOH is a strong base"
+        ],
+        ans: 0,
+        rat: "Salts from a strong base + weak acid (e.g., KF) undergo anionic hydrolysis to yield OH⁻, producing a basic solution (pH > 7)."
+      },
+      {
+        id: 45, mod: 3,
+        q: "Match the parent acid/base strength to the resulting aqueous salt pH: (1) Strong Acid + Strong Base, (2) Weak Base + Strong Acid:",
+        opts: [
+          "(1) Neutral (pH = 7, no hydrolysis); (2) Acidic (pH < 7, cation hydrolyzes)",
+          "(1) Basic (pH > 7); (2) Neutral (pH = 7)",
+          "(1) Acidic (pH < 7); (2) Basic (pH > 7)",
+          "Both are always neutral (pH = 7)"
+        ],
+        ans: 0,
+        rat: "Strong acid + strong base salts (e.g., NaCl, LiClO4) do not hydrolyze (pH = 7); weak base + strong acid salts (e.g., NH4Br) hydrolyze to give pH < 7."
+      },
+
+      // --- TOPIC 4: INTRO TO ORGANIC CHEM: ALKANES, ALKENES & ALKYNES (15 ITEMS: 46-60) ---
+      {
+        id: 46, mod: 4,
+        q: "In drawing Lewis structures of covalent molecules, what should you do if all valence electrons have been assigned and a central atom (other than hydrogen) still lacks an octet?",
+        opts: [
+          "Use a lone pair from an adjacent atom to form a double or triple bond",
+          "Add extra electrons from nowhere until it reaches 8",
+          "Leave the carbon atom with 6 electrons permanently",
+          "Attach extra hydrogen atoms to the oxygen atom"
+        ],
+        ans: 0,
+        rat: "When valence electrons run out before octets are satisfied, lone pairs are converted into multiple (double/triple) bonds."
+      },
+      {
+        id: 47, mod: 4,
+        q: "Which elements are common exceptions to the standard octet rule when drawing Lewis structures?",
+        opts: [
+          "Hydrogen (needs 2 electrons), Boron (incomplete octet), and 3rd-row+ elements like P or S (expanded octet > 8 electrons)",
+          "Carbon, Nitrogen, and Oxygen always have 12 electrons",
+          "Fluorine always forms 4 covalent bonds",
+          "Neon forms double bonds with hydrogen"
+        ],
+        ans: 0,
+        rat: "H stabilizes with 2 electrons (duet), B is stable with 6 electrons, and Period 3+ elements (P, S, Cl) can expand their octets."
+      },
+      {
+        id: 48, mod: 4,
+        q: "Which statement accurately contrasts Organic Compounds with Inorganic Compounds?",
+        opts: [
+          "Organic compounds primarily contain C and H with covalent bonds, lower melting/boiling points, high combustibility, and solubility in organic solvents; Inorganic compounds often involve ionic/metallic bonds and higher melting points",
+          "Organic compounds have higher melting points and are never combustible; Inorganic compounds always contain C–H bonds",
+          "Organic compounds dissolve exclusively in water; Inorganic compounds dissolve exclusively in acetone",
+          "Organic compounds are mostly salts and metals; Inorganic compounds are carbohydrates and proteins"
+        ],
+        ans: 0,
+        rat: "Organic molecules are carbon-based covalent structures (usually combustible, soluble in nonpolar/organic solvents), whereas inorganic compounds include salts, metals, and minerals."
+      },
+      {
+        id: 49, mod: 4,
+        q: "What is the difference between a Kekulé structure and a Condensed structural formula?",
+        opts: [
+          "Kekulé structures draw bonding electron pairs as lines (usually omitting lone pairs); Condensed formulas omit most bond lines and group hydrogens with subscripts next to each carbon",
+          "Kekulé structures show only empirical ratios; Condensed formulas show 3D orbital clouds",
+          "Kekulé structures are used only for inorganic salts; Condensed formulas are used only for noble gases",
+          "They are identical representations"
+        ],
+        ans: 0,
+        rat: "Kekulé structures display explicit covalent bond lines; condensed formulas list attached atoms next to each carbon (e.g., CH3CH2CH3)."
+      },
+      {
+        id: 50, mod: 4,
+        q: "What are the general empirical formulas for acyclic (open-chain) Alkanes, Alkenes, and Alkynes respectively?",
+        opts: [
+          "Alkanes: CnH2n+2; Alkenes: CnH2n; Alkynes: CnH2n−2",
+          "Alkanes: CnH2n; Alkenes: CnH2n+2; Alkynes: CnH2n−2",
+          "Alkanes: CnH2n−2; Alkenes: CnH2n; Alkynes: CnH2n+2",
+          "All three share the formula CnH2n+2"
+        ],
+        ans: 0,
+        rat: "Saturated alkanes have CnH2n+2; adding one double bond removes 2 H (alkenes: CnH2n); a triple bond removes 4 H (alkynes: CnH2n−2)."
+      },
+      {
+        id: 51, mod: 4,
+        q: "Why are Alkanes also called 'Paraffins' and classified as 'Saturated Hydrocarbons'?",
+        opts: [
+          "They contain only C–C and C–H single bonds (maximum possible hydrogens per carbon) and have low chemical reactivity",
+          "They contain reactive triple bonds that readily decolorize bromine",
+          "They dissolve rapidly in cold water",
+          "They are all aromatic rings with alternating double bonds"
+        ],
+        ans: 0,
+        rat: "Alkanes ('paraffins' = little affinity) are saturated with single bonds only and undergo few reactions besides combustion and light-initiated halogenation."
+      },
+      {
+        id: 52, mod: 4,
+        q: "At room temperature, which physical states do straight-chain alkanes occupy as carbon chain length increases?",
+        opts: [
+          "C1–C4 are gases, C5–C16 are liquids, and solids begin at about C17 and higher",
+          "All alkanes are gases regardless of carbon number",
+          "C1–C4 are solids, and C17+ are gases",
+          "All alkanes are soluble liquids in water"
+        ],
+        ans: 0,
+        rat: "Dispersion forces increase with molar mass: C1–C4 are gases, medium chains are liquids, and ≥C17 are waxy solids."
+      },
+      {
+        id: 53, mod: 4,
+        q: "How does the prefix 'iso-' differ from 'neo-' in common alkane isomer naming (e.g., isobutane vs. neopentane)?",
+        opts: [
+          "'iso-' has a single methyl branch on the second-to-last carbon; 'neo-' has a central carbon bonded to four carbons (two methyl branches on the second-to-last carbon)",
+          "'iso-' means a straight unbranched chain; 'neo-' means a cyclic triangle",
+          "'iso-' applies to alkenes; 'neo-' applies to alkynes",
+          "'iso-' has 2 carbons; 'neo-' has 10 carbons"
+        ],
+        ans: 0,
+        rat: "Isobutane (2-methylpropane) has one methyl on the penultimate carbon; neopentane (2,2-dimethylpropane) has two methyls on the penultimate carbon."
+      },
+      {
+        id: 54, mod: 4,
+        q: "What are the two characteristic reactions of Alkanes?",
+        opts: [
+          "Complete combustion (producing CO2 + H2O) and free-radical halogenation in the presence of light/energy (e.g., CH4 + Cl2 → CH3Cl + HCl)",
+          "Nucleophilic addition of HCN and Tollens' silver mirror oxidation",
+          "Saponification with NaOH and esterification",
+          "Neutralization with sodium bicarbonate"
+        ],
+        ans: 0,
+        rat: "Alkanes undergo combustion with O2 and substitution halogenation with Cl2 or Br2 in the presence of UV light/heat."
+      },
+      {
+        id: 55, mod: 4,
+        q: "What is another traditional name for Alkenes, and why are alkenes more chemically reactive than alkanes?",
+        opts: [
+          "Olefins; the electron-rich carbon-carbon double bond (C=C) readily undergoes addition reactions",
+          "Paraffins; they have only strong single sigma bonds",
+          "Acetylenes; they possess a terminal triple bond",
+          "Mercaptans; they contain sulfur atoms"
+        ],
+        ans: 0,
+        rat: "Alkenes (olefins) possess a π bond in C=C that breaks easily during electrophilic addition reactions."
+      },
+      {
+        id: 56, mod: 4,
+        q: "When naming an alkene or alkyne by IUPAC rules, what takes priority when numbering the longest continuous carbon chain?",
+        opts: [
+          "Number from the end closest to the double (C=C) or triple (C≡C) bond so the multiple bond gets the lowest possible locant",
+          "Number from the end closest to any methyl or chloro substituent regardless of the double bond",
+          "Always number from left to right as drawn",
+          "Number alphabetically by substituent names"
+        ],
+        ans: 0,
+        rat: "In unsaturated hydrocarbons, the parent chain must contain the multiple bond and be numbered to give C=C or C≡C the lowest locant."
+      },
+      {
+        id: 57, mod: 4,
+        q: "What is the product when ethene (CH₂=CH₂) reacts with chlorine gas (Cl₂) in an addition of halogen reaction?",
+        opts: ["1,2-dichloroethane (CH2Cl–CH2Cl)", "Chloroethene (CH2=CHCl)", "1,1-dichloroethane", "Ethane + HCl"],
+        ans: 0,
+        rat: "Halogenation adds one Cl atom across each carbon of the double bond to yield the vicinal dihalide 1,2-dichloroethane."
+      },
+      {
+        id: 58, mod: 4,
+        q: "What is the product of complete reaction of 2-butyne (CH₃–C≡C–CH₃) with excess Cl₂ (two equivalents of halogen)?",
+        opts: [
+          "2,2,3,3-tetrachlorobutane",
+          "2,3-dichlorobutane",
+          "1,4-dichlorobut-2-ene",
+          "Chlorobutane"
+        ],
+        ans: 0,
+        rat: "First addition of Cl2 converts the alkyne to a dichloroalkene; second addition of Cl2 converts it to the tetrachloroalkane (2,2,3,3-tetrachlorobutane)."
+      },
+      {
+        id: 59, mod: 4,
+        q: "How is an Alkyl group formed and named from a parent alkane?",
+        opts: [
+          "By removing one hydrogen atom from an alkane and replacing the '-ane' ending with '-yl' (e.g., methane → methyl)",
+          "By adding two oxygen atoms and changing '-ane' to '-oic acid'",
+          "By forming a triple bond and changing '-ane' to '-yne'",
+          "By closing the chain into a ring and adding 'cyclo-'"
+        ],
+        ans: 0,
+        rat: "Removing one H atom creates a substituent alkyl group (methyl, ethyl, propyl) named with the -yl suffix."
+      },
+      {
+        id: 60, mod: 4,
+        q: "How many carbons make up the longest parent chain in the alkane named '3,3-diethyl-4-propylheptane'?",
+        opts: ["7 carbons (heptane)", "4 carbons (butane)", "3 carbons (propane)", "14 carbons"],
+        ans: 0,
+        rat: "The root 'heptane' indicates a 7-carbon longest continuous parent chain carrying two ethyl groups at C3 and one propyl group at C4."
+      },
+
+      // --- TOPIC 5: CYCLOALKANES (STRUCTURE & IUPAC NAMING) (15 ITEMS: 61-75) ---
+      {
+        id: 61, mod: 5,
+        q: "Why is the general molecular formula of an unsubstituted cycloalkane CₙH₂ₙ instead of CₙH₂ₙ₊₂?",
+        opts: [
+          "Closing the two ends of an alkane chain into a ring removes 2 hydrogen atoms to form the new C–C ring bond",
+          "Every cycloalkane contains one C=C double bond",
+          "Cycloalkanes contain one oxygen atom in the ring",
+          "Two carbons are lost when the ring closes"
+        ],
+        ans: 0,
+        rat: "Cycloalkanes are saturated rings (only single bonds); forming the ring bond eliminates 2 hydrogens compared to an open-chain alkane."
+      },
+      {
+        id: 62, mod: 5,
+        q: "Match the four common cycloalkane rings to their molecular formulas and geometric skeletal shapes:",
+        opts: [
+          "Cyclopropane (C3H6, triangle); Cyclobutane (C4H8, square); Cyclopentane (C5H10, pentagon); Cyclohexane (C6H12, hexagon)",
+          "Cyclopropane (C3H8, square); Cyclobutane (C4H10, triangle); Cyclopentane (C5H12, hexagon); Cyclohexane (C6H14, pentagon)",
+          "Cyclopropane (C3H4); Cyclobutane (C4H6); Cyclopentane (C5H8); Cyclohexane (C6H10)",
+          "All four rings have the formula C6H6"
+        ],
+        ans: 0,
+        rat: "Each corner of a cycloalkane line-angle polygon is a CH2 group (when unsubstituted), giving C3H6, C4H8, C5H10, and C6H12."
+      },
+      {
+        id: 63, mod: 5,
+        q: "When naming a monosubstituted cycloalkane such as methylcyclohexane or chlorocyclopentane, why is the locant '1-' omitted?",
+        opts: [
+          "Because every carbon in an unsubstituted ring is equivalent, so a single substituent is automatically at C1",
+          "Because halogens and alkyl groups are never numbered in organic chemistry",
+          "Because the substituent is always placed on C2",
+          "Because rings cannot be numbered"
+        ],
+        ans: 0,
+        rat: "With only one substituent on a cycloalkane ring, all ring positions are identical—write methylcyclohexane, not 1-methylcyclohexane."
+      },
+      {
+        id: 64, mod: 5,
+        q: "How do you decide whether the ring or the attached alkyl chain is the parent hydrocarbon in a cycloalkyl-substituted alkane?",
+        opts: [
+          "Whichever has MORE carbons is the parent; if the chain has more carbons than the ring, the ring is named as a cycloalkyl substituent",
+          "The ring is ALWAYS the parent regardless of size",
+          "The chain is ALWAYS the parent regardless of size",
+          "Alphabetical order decides whether the ring or chain is the parent"
+        ],
+        ans: 0,
+        rat: "Compare carbon counts: e.g., a 3-carbon cyclopropyl ring on a 4-carbon butane chain is named 1-cyclopropylbutane (butane wins)."
+      },
+      {
+        id: 65, mod: 5,
+        q: "What is the correct IUPAC name for a cyclopropane ring attached to C1 of a 4-carbon straight butane chain?",
+        opts: ["1-cyclopropylbutane", "1-butylcyclopropane", "butylcyclopropane", "3-cyclopropylbutane"],
+        ans: 0,
+        rat: "The 4-carbon chain beats the 3-carbon ring, making butane the parent and the ring a 1-cyclopropyl substituent."
+      },
+      {
+        id: 66, mod: 5,
+        q: "In a disubstituted cycloalkane where numbering from either substituent gives the exact same locant set (1,3), such as an ethyl group and a methyl group on cyclohexane, how is the tie broken?",
+        opts: [
+          "Alphabetical order breaks the tie: 'ethyl' comes before 'methyl', so ethyl gets C1 → 1-ethyl-3-methylcyclohexane",
+          "The heavier methyl group gets C1 → 1-methyl-3-ethylcyclohexane",
+          "Both substituents are assigned C1",
+          "Counterclockwise numbering is mandatory"
+        ],
+        ans: 0,
+        rat: "When locant sets tie (1,3 vs. 1,3), the substituent listed first alphabetically receives C1 (1-ethyl-3-methylcyclohexane)."
+      },
+      {
+        id: 67, mod: 5,
+        q: "A cyclohexane ring carries three methyl substituents. One numbering direction gives locants (1,2,4) while the reverse direction gives (1,3,4). Which is the correct IUPAC name?",
+        opts: [
+          "1,2,4-trimethylcyclohexane (lowest locant set wins at the first point of difference: 2 < 3)",
+          "1,3,4-trimethylcyclohexane",
+          "trimethylcyclohexane (no numbers needed)",
+          "1,2,5-trimethylcyclohexane"
+        ],
+        ans: 0,
+        rat: "Compare locant sets at the first point of difference: (1,2,4) vs (1,3,4) differs at the second digit, and 2 is lower than 3."
+      },
+      {
+        id: 68, mod: 5,
+        q: "Are multiplying prefixes such as 'di-', 'tri-', and 'tetra-' considered when alphabetizing substituents in IUPAC nomenclature?",
+        opts: [
+          "No, multiplying prefixes (di-, tri-, tetra-) are ignored when alphabetizing substituent names",
+          "Yes, 'dimethyl' is alphabetized under 'd' before 'bromo'",
+          "Yes, 'triethyl' is alphabetized under 't'",
+          "Only 'di-' is ignored while 'tri-' is alphabetized"
+        ],
+        ans: 0,
+        rat: "Multiplying prefixes (di-, tri-) indicate quantity only and are ignored when ordering substituents alphabetically."
+      },
+      {
+        id: 69, mod: 5,
+        q: "Give the correct IUPAC name for a cyclopentane ring bearing a bromo substituent and an ethyl substituent separated by one CH₂ carbon (1,3 relationship):",
+        opts: [
+          "1-bromo-3-ethylcyclopentane",
+          "1-ethyl-3-bromocyclopentane",
+          "1-bromo-4-ethylcyclopentane",
+          "3-bromo-1-ethylcyclopentane"
+        ],
+        ans: 0,
+        rat: "Going the short way around the 5-membered ring gives 1,3; alphabetically 'bromo' precedes 'ethyl', so Br gets C1."
+      },
+      {
+        id: 70, mod: 5,
+        q: "Give the correct IUPAC name for a cyclohexane ring with a chloro group and a methyl group on adjacent carbons (1,2 relationship):",
+        opts: [
+          "1-chloro-2-methylcyclohexane",
+          "1-methyl-2-chlorocyclohexane",
+          "2-chloro-1-methylcyclohexane",
+          "chloromethylcyclohexane"
+        ],
+        ans: 0,
+        rat: "Adjacent substituents give locants 1,2; alphabetically 'chloro' beats 'methyl', assigning C1 to the chlorine-bearing carbon."
+      },
+      {
+        id: 71, mod: 5,
+        q: "What is the molecular formula of ethylcyclopentane?",
+        opts: ["C7H14", "C7H16", "C5H10", "C7H12"],
+        ans: 0,
+        rat: "Ethylcyclopentane has 5 ring carbons + 2 ethyl carbons = 7 carbons, fitting the mono-ring cycloalkane formula CnH2n = C7H14."
+      },
+      {
+        id: 72, mod: 5,
+        q: "Which cycloalkane ring is the most common and stable in organic and biological chemistry?",
+        opts: ["Cyclohexane (6-carbon hexagon)", "Cyclopropane (3-carbon triangle)", "Cyclobutane (4-carbon square)", "Cyclooctane"],
+        ans: 0,
+        rat: "Cyclohexane (C6H12) is the most common cycloalkane ring in organic chemistry."
+      },
+      {
+        id: 73, mod: 5,
+        q: "In a skeletal (line-angle) drawing of cyclopentane, how many hydrogen atoms are bonded to each corner carbon?",
+        opts: ["2 hydrogen atoms (each corner is a CH2)", "1 hydrogen atom", "3 hydrogen atoms", "4 hydrogen atoms"],
+        ans: 0,
+        rat: "Each ring carbon forms 2 C–C single bonds to neighboring ring carbons, leaving 2 bonds for hydrogens (CH2) to total 4 bonds."
+      },
+      {
+        id: 74, mod: 5,
+        q: "Which of the following is the correct molecular formula for 1,2-dimethylcyclohexane?",
+        opts: ["C8H16", "C8H18", "C6H12", "C8H14"],
+        ans: 0,
+        rat: "6 carbons in cyclohexane + 2 methyl carbons = 8 carbons; saturated monocyclic formula CnH2n gives C8H16."
+      },
+      {
+        id: 75, mod: 5,
+        q: "Which of the following substituent prefixes is used when a fluorine, chlorine, bromine, or iodine atom is attached to a cycloalkane ring?",
+        opts: [
+          "fluoro-, chloro-, bromo-, iodo-",
+          "fluoride-, chloride-, bromide-, iodide-",
+          "fluoryl-, chloryl-, bromyl-, iodyl-",
+          "hydroxy-, alkoxy-, oxo-, amino-"
+        ],
+        ans: 0,
+        rat: "Halogen substituents on alkanes and cycloalkanes use the prefixes fluoro-, chloro-, bromo-, and iodo-."
+      },
+
+      // --- TOPIC 6: ALCOHOLS, PHENOLS & ETHERS (15 ITEMS: 76-90) ---
+      {
+        id: 76, mod: 6,
+        q: "What is the key structural distinction among Alcohols, Phenols, and Ethers?",
+        opts: [
+          "Alcohol (R–OH): –OH on a saturated sp³ carbon; Phenol (Ar–OH): –OH directly on an aromatic benzene ring; Ether (R–O–R′): oxygen bonded to two carbon groups",
+          "Alcohol: C=O at end of chain; Phenol: –OH on an alkane; Ether: –COOH group",
+          "Alcohol: oxygen bonded to two carbons; Phenol: –NH2 on benzene; Ether: –OH on benzene",
+          "All three contain a carbonyl (C=O) double bond"
+        ],
+        ans: 0,
+        rat: "Connectivity defines the three families: R–OH (alcohol), Ar–OH (phenol), and R–O–R′ (ether)."
+      },
+      {
+        id: 77, mod: 6,
+        q: "Ethanol (CH₃CH₂OH) and dimethyl ether (CH₃OCH₃) both have the molecular formula C₂H₆O. What is their relationship?",
+        opts: [
+          "Functional group / constitutional isomers with different connectivity and vastly different physical properties",
+          "Identical compounds with the same boiling point",
+          "Stereoisomers differing only in ring rotation",
+          "Isotopes of oxygen"
+        ],
+        ans: 0,
+        rat: "Same molecular formula (C2H6O) but different functional groups (–OH vs. –O–) makes them constitutional/functional isomers."
+      },
+      {
+        id: 78, mod: 6,
+        q: "Apply IUPAC nomenclature rules to name the alcohol CH₃–CH(OH)–CH₂–CH₃:",
+        opts: ["butan-2-ol", "butan-3-ol", "1-methylpropan-1-ol", "butanal"],
+        ans: 0,
+        rat: "Longest chain with –OH is 4 carbons (butane); numbering from the end nearest –OH gives C2 → butan-2-ol."
+      },
+      {
+        id: 79, mod: 6,
+        q: "In IUPAC and common nomenclature of substituted phenols, what carbon number is assigned to the ring carbon bearing the –OH group, and what do ortho (o-), meta (m-), and para (p-) indicate?",
+        opts: [
+          "–OH carbon is C1; ortho = 2-position, meta = 3-position, para = 4-position",
+          "–OH carbon is C4; ortho = 1-position, meta = 2-position, para = 3-position",
+          "–OH carbon is C2; ortho = 3-position, meta = 4-position, para = 5-position",
+          "Substituents on phenol are never numbered"
+        ],
+        ans: 0,
+        rat: "In phenol (C6H5OH), C1 bears –OH; positions 2, 3, and 4 correspond to ortho, meta, and para respectively."
+      },
+      {
+        id: 80, mod: 6,
+        q: "Give both the IUPAC name and common name for CH₃–O–CH₂CH₃:",
+        opts: [
+          "IUPAC: methoxyethane; Common: ethyl methyl ether (or methyl ethyl ether)",
+          "IUPAC: ethoxymethane; Common: diethyl ether",
+          "IUPAC: propan-1-ol; Common: propyl alcohol",
+          "IUPAC: methyl ethanoate; Common: methyl acetate"
+        ],
+        ans: 0,
+        rat: "The smaller group (CH3O–) is named as an alkoxy substituent (methoxy) on the longer parent alkane (ethane) → methoxyethane."
+      },
+      {
+        id: 81, mod: 6,
+        q: "Why can Ethers accept hydrogen bonds from water, yet CANNOT form hydrogen bonds with other ether molecules?",
+        opts: [
+          "Ethers have lone pairs on oxygen (H-bond acceptor) but lack an O–H bond (no H-bond donor)",
+          "Ethers have no oxygen atom",
+          "Ethers are completely nonpolar molecules",
+          "Ethers have two O–H bonds per molecule"
+        ],
+        ans: 0,
+        rat: "Hydrogen bonding requires H bonded to O, N, or F; ethers lack O–H, so they act solely as H-bond acceptors."
+      },
+      {
+        id: 82, mod: 6,
+        q: "Rank the water solubility of straight-chain primary alcohols from MOST soluble to LEAST soluble in water:",
+        opts: [
+          "Methanol > ethanol > propanol > butanol",
+          "Butanol > propanol > ethanol > methanol",
+          "Ethanol > butanol > methanol > propanol",
+          "All alcohols are completely insoluble in water"
+        ],
+        ans: 0,
+        rat: "As the nonpolar hydrocarbon chain grows longer, it outweighs the polar –OH group and water solubility decreases."
+      },
+      {
+        id: 83, mod: 6,
+        q: "Compare the water solubility of ethanol (CH₃CH₂OH) and its isomer dimethyl ether (CH₃OCH₃):",
+        opts: [
+          "Ethanol is much more water-soluble because it both donates and accepts hydrogen bonds with water, whereas dimethyl ether only accepts H-bonds",
+          "Dimethyl ether is much more water-soluble than ethanol",
+          "Both are completely insoluble in water",
+          "Both have identical water solubility"
+        ],
+        ans: 0,
+        rat: "Dual H-bond donation and acceptance makes ethanol miscible with water, whereas dimethyl ether has lower solubility."
+      },
+      {
+        id: 84, mod: 6,
+        q: "How do the boiling points of alcohols compare to those of isomeric ethers of the same molecular weight?",
+        opts: [
+          "Alcohols have much higher boiling points (and lower volatility) due to strong intermolecular O–H···O hydrogen bonding",
+          "Ethers have higher boiling points because C–O–C bonds are stronger than O–H bonds",
+          "Alcohols and ethers have identical boiling points",
+          "Alcohols boil at lower temperatures than alkanes"
+        ],
+        ans: 0,
+        rat: "Strong intermolecular hydrogen bonding in alcohols requires more thermal energy to separate molecules than dipole-dipole forces in ethers."
+      },
+      {
+        id: 85, mod: 6,
+        q: "Why is phenol only moderately soluble in water compared to methanol or ethanol?",
+        opts: [
+          "Although the –OH group is polar, the six-carbon benzene ring contributes a large nonpolar hydrophobic region",
+          "Phenol has no –OH group",
+          "Phenol cannot accept hydrogen bonds",
+          "Phenol is a gas at room temperature"
+        ],
+        ans: 0,
+        rat: "The bulky nonpolar aromatic ring limits water solubility despite the polar phenolic –OH group."
+      },
+      {
+        id: 86, mod: 6,
+        q: "What is the correct IUPAC name for CH₃–CH(OH)–CH₃?",
+        opts: ["propan-2-ol", "propan-1-ol", "1-methylethanol", "propanone"],
+        ans: 0,
+        rat: "3-carbon propane chain with –OH on C2 → propan-2-ol (common name: isopropyl alcohol)."
+      },
+      {
+        id: 87, mod: 6,
+        q: "What is the condensed structural formula of 2-methylpropan-1-ol?",
+        opts: [
+          "(CH3)2CHCH2OH",
+          "CH3CH2CH(OH)CH3",
+          "(CH3)3COH",
+          "CH3OCH2CH2CH3"
+        ],
+        ans: 0,
+        rat: "Propan-1-ol has –OH on C1 of a 3-carbon chain, with a methyl branch on C2: (CH3)2CHCH2OH."
+      },
+      {
+        id: 88, mod: 6,
+        q: "Which intermolecular forces exist between pure liquid ether molecules (R–O–R′)?",
+        opts: [
+          "Dipole–dipole attractions and London dispersion forces (no self hydrogen bonding)",
+          "Strong O–H···O hydrogen bonding dimers",
+          "Ionic lattice attractions",
+          "Metallic electron-sea bonding"
+        ],
+        ans: 0,
+        rat: "Bent C–O–C geometry creates a net dipole (dipole–dipole forces) plus dispersion forces, without O–H hydrogen bonding."
+      },
+      {
+        id: 89, mod: 6,
+        q: "What is the IUPAC name for the compound with a chlorine atom at the para (4) position of phenol?",
+        opts: ["4-chlorophenol (p-chlorophenol)", "1-chlorophenol", "3-chlorophenol", "chlorobenzene"],
+        ans: 0,
+        rat: "With –OH at C1, the para position is C4, giving 4-chlorophenol (common: p-chlorophenol)."
+      },
+      {
+        id: 90, mod: 6,
+        q: "Which general principle links intermolecular attractions to boiling point and volatility?",
+        opts: [
+          "Stronger intermolecular attractions require more energy to separate molecules → higher boiling point and lower volatility",
+          "Stronger intermolecular attractions → lower boiling point and higher volatility",
+          "Intermolecular forces affect only color and density, never boiling point",
+          "Volatility increases as hydrogen bonding increases"
+        ],
+        ans: 0,
+        rat: "Stronger intermolecular forces hold molecules in the liquid phase more tightly, raising boiling point and lowering evaporation rate (volatility)."
+      },
+
+      // --- TOPIC 7: ALDEHYDES & KETONES (15 ITEMS: 91-105) ---
+      {
+        id: 91, mod: 7,
+        q: "What is the hybridization, geometry, and bond angle of the carbonyl carbon (C=O) in aldehydes and ketones?",
+        opts: [
+          "sp² hybridized, trigonal planar geometry, bond angles near 120°",
+          "sp³ hybridized, tetrahedral geometry, bond angles of 109.5°",
+          "sp hybridized, linear geometry, bond angles of 180°",
+          "sp³d hybridized, trigonal bipyramidal"
+        ],
+        ans: 0,
+        rat: "The C=O double bond (one σ + one π bond) gives an sp² trigonal planar carbonyl carbon (~120°) with δ+ on C and δ− on O."
+      },
+      {
+        id: 92, mod: 7,
+        q: "How do the position of the C=O group and the smallest possible members differ between Aldehydes and Ketones?",
+        opts: [
+          "Aldehyde (R–CHO): terminal C=O with at least one H, smallest is methanal (1 C); Ketone (R–CO–R′): internal C=O between two carbons, smallest is propanone (3 C)",
+          "Aldehyde: internal C=O, smallest is 3 C; Ketone: terminal C=O, smallest is 1 C",
+          "Both have terminal C=O groups and start at 2 carbons",
+          "Aldehydes have –OH on C=O; Ketones have –OR on C=O"
+        ],
+        ans: 0,
+        rat: "Because an aldehyde carbonyl carbon must bond to at least one H, it is always terminal (smallest: HCHO, 1 C); ketones need two flanking carbons (smallest: CH3COCH3, 3 C)."
+      },
+      {
+        id: 93, mod: 7,
+        q: "Why should the aldehyde functional group be written as –CHO rather than –COH in condensed formulas?",
+        opts: [
+          "Because –COH looks like an alcohol hydroxyl group, whereas –CHO shows H bonded to the carbonyl carbon",
+          "Because aldehydes contain two oxygen atoms",
+          "Because carbon cannot bond to hydrogen",
+          "Because –CHO indicates a ketone"
+        ],
+        ans: 0,
+        rat: "Writing CH3CHO clearly distinguishes ethanal (aldehyde) from an alcohol –OH."
+      },
+      {
+        id: 94, mod: 7,
+        q: "What is the correct IUPAC name for (CH₃)₂CHCH₂CHO?",
+        opts: [
+          "3-methylbutanal (CHO is always C1)",
+          "2-methylbutanal",
+          "3-methyl-1-butanal",
+          "isopentanone"
+        ],
+        ans: 0,
+        rat: "The –CHO carbon is always C1 (no locant needed for -al), placing the methyl substituent at C3: 3-methylbutanal."
+      },
+      {
+        id: 95, mod: 7,
+        q: "What is the correct IUPAC name for (CH₃)₂CHCOCH₃?",
+        opts: [
+          "3-methylbutan-2-one",
+          "2-methylbutan-3-one",
+          "3-methylbutanal",
+          "methyl isopropyl aldehyde"
+        ],
+        ans: 0,
+        rat: "Number the 4-carbon chain to give C=O the lowest locant (C2), placing the methyl substituent on C3 → 3-methylbutan-2-one."
+      },
+      {
+        id: 96, mod: 7,
+        q: "Match these common/trivial names to their IUPAC carbonyl structures: (1) Formaldehyde, (2) Acetaldehyde, (3) Acetone, (4) Acetophenone:",
+        opts: [
+          "(1) Methanal (HCHO), (2) Ethanal (CH3CHO), (3) Propanone (CH3COCH3), (4) 1-Phenylethanone",
+          "(1) Ethanal, (2) Methanal, (3) Butanone, (4) Benzaldehyde",
+          "(1) Formic acid, (2) Acetic acid, (3) Propan-2-ol, (4) Phenol",
+          "(1) Propanal, (2) Butanal, (3) Pentan-3-one, (4) Benzophenone"
+        ],
+        ans: 0,
+        rat: "Common names replace -ic acid with -aldehyde for aldehydes (formaldehyde, acetaldehyde), while acetone is propanone and acetophenone is methyl phenyl ketone."
+      },
+      {
+        id: 97, mod: 7,
+        q: "In a polyfunctional molecule containing both an aldehyde group and a ketone group, CH₃COCH₂CHO, which group takes suffix priority and what is the IUPAC name?",
+        opts: [
+          "Aldehyde outranks ketone (-al suffix at C1); the ketone C=O at C3 becomes 'oxo-' → 3-oxobutanal",
+          "Ketone outranks aldehyde (-one suffix); 4-oxobutan-2-one",
+          "Both are named as suffixes: butan-1-al-3-one",
+          "Named as an alcohol: 3-hydroxybutanal"
+        ],
+        ans: 0,
+        rat: "In IUPAC priority, aldehydes (-al) outrank ketones (-one), so C1 is –CHO and the internal C=O is named with the prefix oxo-."
+      },
+      {
+        id: 98, mod: 7,
+        q: "Rank compounds of similar molar mass from LOWEST boiling point to HIGHEST boiling point:",
+        opts: [
+          "Alkane < Aldehyde < Ketone < Alcohol",
+          "Alcohol < Ketone < Aldehyde < Alkane",
+          "Aldehyde < Alkane < Alcohol < Ketone",
+          "Ketone < Alcohol < Alkane < Aldehyde"
+        ],
+        ans: 0,
+        rat: "Alkanes have only dispersion forces; aldehydes/ketones add dipole–dipole forces (ketones slightly higher dipole moment); alcohols have O–H hydrogen bonding."
+      },
+      {
+        id: 99, mod: 7,
+        q: "Why are aldehydes more reactive toward nucleophilic addition than ketones?",
+        opts: [
+          "Aldehydes have less steric crowding (only one alkyl group) and a larger δ+ charge on the carbonyl carbon than ketones (which have two electron-donating alkyl groups)",
+          "Ketones have no δ+ charge on carbon",
+          "Aldehydes contain an O–H bond",
+          "Ketones are gases that escape before reacting"
+        ],
+        ans: 0,
+        rat: "Two alkyl groups in ketones create steric hindrance and donate electron density, reducing the electrophilicity of the carbonyl carbon."
+      },
+      {
+        id: 100, mod: 7,
+        q: "How do Aldehydes and Ketones behave in Tollens' test (silver mirror) and Benedict's/Fehling's tests?",
+        opts: [
+          "Aldehydes are easily oxidized to carboxylic acids (positive Tollens' silver mirror & positive Benedict's/Fehling's for aliphatic aldehydes); Ketones resist oxidation (negative)",
+          "Ketones give a silver mirror; Aldehydes do not react",
+          "Both give positive silver mirrors immediately",
+          "Neither reacts with any oxidizing agent"
+        ],
+        ans: 0,
+        rat: "The H atom on the aldehyde carbonyl carbon allows easy oxidation, forming the basis of clinical reducing-sugar tests (glucose = aldose)."
+      },
+      {
+        id: 101, mod: 7,
+        q: "What are the reduction products of an Aldehyde versus a Ketone when treated with NaBH₄ or LiAlH₄?",
+        opts: [
+          "Aldehyde → Primary (1°) alcohol; Ketone → Secondary (2°) alcohol",
+          "Aldehyde → Secondary (2°) alcohol; Ketone → Tertiary (3°) alcohol",
+          "Aldehyde → Carboxylic acid; Ketone → Alkane",
+          "Aldehyde → Ester; Ketone → Ether"
+        ],
+        ans: 0,
+        rat: "Reduction adds H2 across C=O: terminal aldehydes yield 1° alcohols, while internal ketones yield 2° alcohols."
+      },
+      {
+        id: 102, mod: 7,
+        q: "Which clinical laboratory fixative and sterilant are aldehydes: (1) 10% neutral buffered tissue fixative in histopathology, and (2) pentanedial high-level disinfectant/sterilant?",
+        opts: [
+          "(1) Formalin (formaldehyde) and (2) Glutaraldehyde",
+          "(1) Acetone and (2) Benzaldehyde",
+          "(1) Propanone and (2) Cinnamaldehyde",
+          "(1) Ethanol and (2) Butanone"
+        ],
+        ans: 0,
+        rat: "Formaldehyde (10% formalin) cross-links tissue proteins in histopathology; glutaraldehyde (pentanedial) sterilizes heat-sensitive instruments."
+      },
+      {
+        id: 103, mod: 7,
+        q: "In diabetic ketoacidosis (DKA), which ketone bodies are detected by the urine nitroprusside dipstick test, and which one is NOT detected?",
+        opts: [
+          "Detects acetoacetate (and to a lesser extent acetone), but does NOT detect β-hydroxybutyrate",
+          "Detects only β-hydroxybutyrate and ignores acetoacetate",
+          "Detects glucose and urea only",
+          "Detects formaldehyde and glutaraldehyde"
+        ],
+        ans: 0,
+        rat: "Sodium nitroprusside reacts with the ketone group of acetoacetate and acetone, whereas β-hydroxybutyrate is a hydroxy acid lacking a C=O ketone."
+      },
+      {
+        id: 104, mod: 7,
+        q: "Why is Acetone (propanone) effective both in the Gram stain decolorizer and as a glassware rinsing solvent in the laboratory?",
+        opts: [
+          "It is miscible with both water and nonpolar organic lipids/solvents, and is volatile",
+          "It is a strong oxidizing acid",
+          "It forms hydrogen-bonded dimers with glass",
+          "It is non-flammable and boils at 250 °C"
+        ],
+        ans: 0,
+        rat: "Acetone's polar carbonyl and two methyl groups allow it to mix with both water and lipids while evaporating rapidly."
+      },
+      {
+        id: 105, mod: 7,
+        q: "When an aldehyde reacts with one equivalent of an alcohol under acid catalysis (e.g., glucose's own –OH adding to its –CHO), what functional group is formed?",
+        opts: ["Hemiacetal (or cyclic hemiacetal)", "Cyanohydrin", "Carboxylic acid", "Primary amine"],
+        ans: 0,
+        rat: "Nucleophilic addition of an alcohol to an aldehyde yields a hemiacetal (and a second equivalent gives an acetal)."
+      },
+
+      // --- TOPIC 8: CARBOXYLIC ACIDS & ESTERS (15 ITEMS: 106-120) ---
+      {
+        id: 106, mod: 8,
+        q: "What makes the carboxyl group (–COOH) distinct from simply having a separate ketone and alcohol?",
+        opts: [
+          "The C=O and –OH on the same carbon interact so the O–H hydrogen can be released as H⁺ (making it acidic) while the carboxylate anion (R–COO⁻) is resonance-stabilized",
+          "The –COOH carbon is sp³ tetrahedral",
+          "Carboxylic acids have no oxygen atoms",
+          "Carboxylic acids are strong bases that turn red litmus blue"
+        ],
+        ans: 0,
+        rat: "Delocalization of negative charge across both oxygens in R–COO⁻ stabilizes the conjugate base, making carboxylic acids weak acids (pKa ~4–5)."
+      },
+      {
+        id: 107, mod: 8,
+        q: "Propanoic acid (CH₃CH₂COOH), methyl ethanoate (CH₃COOCH₃), and ethyl methanoate (HCOOCH₂CH₃) all share the molecular formula C₃H₆O₂. How do you distinguish an acid from an ester in a condensed formula?",
+        opts: [
+          "Find –COO–: if an H follows it (–COOH), it is a carboxylic acid; if a carbon/alkyl group follows it (–COOR′), it is an ester",
+          "Carboxylic acids never contain oxygen; esters contain two oxygens",
+          "Esters always end in –COOH; acids always have –COO– in the middle",
+          "They cannot be distinguished by structural formulas"
+        ],
+        ans: 0,
+        rat: "Open-chain saturated carboxylic acids and esters are functional isomers (CnH2nO2) distinguished by whether H or R′ is bonded to the single-bonded oxygen."
+      },
+      {
+        id: 108, mod: 8,
+        q: "Give the correct IUPAC names for (1) CH₃CH(OH)COOH and (2) HOOC–COOH:",
+        opts: [
+          "(1) 2-hydroxypropanoic acid (lactic acid) and (2) ethanedioic acid (oxalic acid)",
+          "(1) 3-hydroxypropanoic acid and (2) methanedioic acid",
+          "(1) 2-carboxyethanol and (2) ethan-1,2-dioic acid",
+          "(1) Propanoic alcohol and (2) Dicarboxylic ethane"
+        ],
+        ans: 0,
+        rat: "The –COOH carbon is always C1: lactic acid is 2-hydroxypropanoic acid, and oxalic acid is ethanedioic acid (keeping the -e before -dioic)."
+      },
+      {
+        id: 109, mod: 8,
+        q: "Match the common names of carboxylic acids to their carbon chain lengths: Formic (C1), Acetic (C2), Propionic (C3), Butyric (C4), Valeric (C5), Palmitic (C16), Stearic (C18). What is the IUPAC name for Butyric acid?",
+        opts: ["Butanoic acid", "Pentanoic acid", "Propanoic acid", "Hexadecanoic acid"],
+        ans: 0,
+        rat: "C4 carboxylic acid is butanoic acid (common: butyric acid, from butter)."
+      },
+      {
+        id: 110, mod: 8,
+        q: "What is the correct two-step IUPAC rule for naming an Ester such as CH₃CH₂COOCH₃?",
+        opts: [
+          "Name the alkyl group on the single-bonded oxygen first (methyl), followed by the C=O acid part ending in -oate (propanoate) as two words → methyl propanoate",
+          "Name the C=O side first and the O-alkyl side second → propyl ethanoate",
+          "Write it as a single combined word → methylpropanoate",
+          "Number the chain starting from the alkyl oxygen"
+        ],
+        ans: 0,
+        rat: "Split at the single-bonded oxygen: –CH3 is methyl; CH3CH2COO– (3 carbons) is propanoate → methyl propanoate."
+      },
+      {
+        id: 111, mod: 8,
+        q: "Match these pleasant-smelling esters to their characteristic scents: (1) Isoamyl acetate (3-methylbutyl ethanoate), (2) Ethyl butanoate, (3) Methyl salicylate (methyl 2-hydroxybenzoate):",
+        opts: [
+          "(1) Banana, (2) Pineapple, (3) Wintergreen",
+          "(1) Rancid butter, (2) Vinegar, (3) Rotten fish",
+          "(1) Wintergreen, (2) Banana, (3) Pineapple",
+          "(1) Almond, (2) Cinnamon, (3) Vanilla"
+        ],
+        ans: 0,
+        rat: "Esters are volatile and fruity/fragrant: isoamyl acetate (banana), ethyl butanoate (pineapple), propyl acetate (pear), methyl salicylate (wintergreen)."
+      },
+      {
+        id: 112, mod: 8,
+        q: "Why does propanoic acid (molar mass 74 g/mol, bp 141 °C) boil 84 °C higher than its isomer methyl ethanoate (molar mass 74 g/mol, bp 57 °C)?",
+        opts: [
+          "Carboxylic acids form stable hydrogen-bonded dimers (two H-bonds per pair), whereas esters have no O–H bond and rely only on dipole–dipole forces",
+          "Esters are nonpolar gases",
+          "Propanoic acid has a higher molecular weight than methyl ethanoate",
+          "Esters form triple hydrogen bonds"
+        ],
+        ans: 0,
+        rat: "Carboxylic acid cyclic dimers effectively double the molecular mass in the liquid phase, giving acids higher boiling points than alcohols, aldehydes, esters, and ethers."
+      },
+      {
+        id: 113, mod: 8,
+        q: "How does substituting electronegative chlorine atoms near the –COOH group (ethanoic acid → chloroethanoic acid → trichloroethanoic acid) affect acidity and pKa?",
+        opts: [
+          "Electron-withdrawing Cl atoms stabilize the carboxylate anion, making the acid MUCH stronger and lowering the pKa (4.76 → 2.86 → 0.66)",
+          "Chlorine atoms weaken the acid and raise the pKa to 16",
+          "Chlorine atoms make the acid completely neutral",
+          "pKa remains unchanged at 4.76"
+        ],
+        ans: 0,
+        rat: "Inductive electron withdrawal stabilizes R–COO⁻, increasing Ka and lowering pKa; trichloroacetic acid (TCA, pKa 0.66) is strong enough to precipitate proteins in the lab."
+      },
+      {
+        id: 114, mod: 8,
+        q: "Which chemical test readily distinguishes a carboxylic acid from an alcohol or a phenol in the laboratory?",
+        opts: [
+          "Adding sodium bicarbonate (NaHCO3) produces brisk CO2 gas fizzing/effervescence with carboxylic acids, whereas alcohols and phenols do not react",
+          "Adding water causes carboxylic acids to explode",
+          "Adding NaCl turns carboxylic acids purple",
+          "Adding litmus paper turns carboxylic acids blue"
+        ],
+        ans: 0,
+        rat: "CH3COOH + NaHCO3 → CH3COONa + H2O + CO2(g); phenols and alcohols are too weakly acidic to release CO2 from bicarbonate."
+      },
+      {
+        id: 115, mod: 8,
+        q: "What is 'Fischer Esterification'?",
+        opts: [
+          "The reversible acid-catalyzed (concentrated H2SO4, heat) reaction of a carboxylic acid with an alcohol to form an ester and water",
+          "The irreversible reaction of a fat with NaOH to produce soap",
+          "The reduction of a carboxylic acid with LiAlH4 to a primary alcohol",
+          "The oxidation of an aldehyde with Tollens' reagent"
+        ],
+        ans: 0,
+        rat: "Carboxylic acid + alcohol ⇌ ester + water (with H2SO4 catalyst and heat) is Fischer esterification."
+      },
+      {
+        id: 116, mod: 8,
+        q: "How does Base Hydrolysis (Saponification) of an ester differ from Acid Hydrolysis?",
+        opts: [
+          "Saponification uses NaOH to produce a carboxylate salt (soap) + alcohol and goes to completion irreversibly; acid hydrolysis is reversible and yields the free carboxylic acid + alcohol",
+          "Saponification is reversible; acid hydrolysis is irreversible",
+          "Saponification produces an aldehyde; acid hydrolysis produces an alkane",
+          "Both reactions require LiAlH4"
+        ],
+        ans: 0,
+        rat: "In saponification (RCOOR′ + NaOH → RCOONa + R′OH), forming the resonance-stabilized carboxylate salt drives the reaction to completion."
+      },
+      {
+        id: 117, mod: 8,
+        q: "Which reducing agent is required to reduce a carboxylic acid (e.g., CH₃COOH) to a primary alcohol (CH₃CH₂OH)?",
+        opts: [
+          "LiAlH4 (lithium aluminum hydride); mild NaBH4 does not reduce carboxylic acids",
+          "Mild NaBH4 in cold water",
+          "Sodium bicarbonate (NaHCO3)",
+          "Dilute sodium hydroxide (NaOH)"
+        ],
+        ans: 0,
+        rat: "Carboxylic acids require the strong reducing agent LiAlH4; NaBH4 reduces aldehydes and ketones but not carboxylic acids."
+      },
+      {
+        id: 118, mod: 8,
+        q: "Identify these clinical laboratory applications of carboxylic acids and their salts: (1) Sodium citrate & potassium oxalate, (2) Dilute acetic acid in Türk's solution, (3) Ethyl acetate:",
+        opts: [
+          "(1) Blood collection anticoagulants that bind Ca²⁺; (2) Lyses RBCs in WBC counting fluid; (3) Extracts fats/debris in formalin–ethyl acetate stool parasite concentration",
+          "(1) Tissue fixatives; (2) Protein precipitants; (3) Gram stain decolorizers",
+          "(1) Urine dipstick reagents; (2) Blood glucose standards; (3) Autoclave indicators",
+          "(1) Antiseptic hand rubs; (2) Acid-fast stains; (3) Culture media agar"
+        ],
+        ans: 0,
+        rat: "Citrate (blue top) and oxalate (gray top) chelate Ca²⁺; dilute acetic acid lyses erythrocytes in WBC counts; ethyl acetate extracts fecal lipids in parasitology."
+      },
+      {
+        id: 119, mod: 8,
+        q: "Which functional groups are present in Aspirin (acetylsalicylic acid)?",
+        opts: [
+          "Both a carboxylic acid group (–COOH) and an ester group (–OCOCH3) attached to a benzene ring",
+          "An aldehyde group and a primary amine group",
+          "Two ketone groups and an ether linkage",
+          "A tertiary amide and a sulfonic acid"
+        ],
+        ans: 0,
+        rat: "Aspirin contains both a carboxylic acid and an ester functional group, and hydrolyzes to salicylic acid in the body."
+      },
+      {
+        id: 120, mod: 8,
+        q: "Which metabolic carboxylic acids are classified as (1) a Krebs cycle intermediate (butanedioic acid) and (2) the ketone body 3-oxobutanoic acid?",
+        opts: [
+          "(1) Succinic acid and (2) Acetoacetic acid",
+          "(1) Formic acid and (2) Palmitic acid",
+          "(1) Benzoic acid and (2) Sorbic acid",
+          "(1) Oxalic acid and (2) Stearic acid"
+        ],
+        ans: 0,
+        rat: "Butanedioic acid is succinic acid (Krebs cycle), and 3-oxobutanoic acid is acetoacetic acid (ketone body)."
+      },
+
+      // --- TOPIC 9: AMINES & AMIDES (15 ITEMS: 121-135) ---
+      {
+        id: 121, mod: 9,
+        q: "How are Primary (1°), Secondary (2°), and Tertiary (3°) AMINES classified?",
+        opts: [
+          "By counting the number of carbon groups bonded directly to the NITROGEN atom (1 C = 1°, 2 C = 2°, 3 C = 3°)—NOT the carbons on the adjacent carbon",
+          "By counting the carbons attached to the carbon bearing –NH2 (like alcohols)",
+          "By counting the number of oxygen atoms bonded to nitrogen",
+          "By the total number of carbons in the entire molecule"
+        ],
+        ans: 0,
+        rat: "Amines are classified by carbons bonded to N: e.g., (CH3)2CH–NH2 (propan-2-amine) has only ONE carbon bonded to N, so it is a 1° amine."
+      },
+      {
+        id: 122, mod: 9,
+        q: "What is the fundamental structural and acid-base difference between an Amine (R–NH₂) and an Amide (R–CO–NH₂)?",
+        opts: [
+          "In an amine, N is bonded only to C or H and keeps a free lone pair (basic); in an amide, N is bonded to a C=O carbon and shares its lone pair with C=O (neutral, not basic)",
+          "Amines contain a C=O bond; Amides contain an O–H bond",
+          "Amides are strong bases; Amines are strong acids",
+          "Both have identical basicity and reactivity with dilute HCl"
+        ],
+        ans: 0,
+        rat: "Resonance delocalization of nitrogen's lone pair into the adjacent carbonyl (C=O) makes amides neutral rather than basic."
+      },
+      {
+        id: 123, mod: 9,
+        q: "Classify these three nitrogen compounds: (1) CH₃CH₂NHCH₃, (2) CH₃CONH₂, (3) CH₃CON(CH₃)₂:",
+        opts: [
+          "(1) 2° amine, (2) 1° amide, (3) 3° amide",
+          "(1) 1° amine, (2) 2° amide, (3) 3° amine",
+          "(1) 3° amine, (2) 1° amine, (3) 2° amide",
+          "(1) 2° amide, (2) 1° amine, (3) 3° amine"
+        ],
+        ans: 0,
+        rat: "CH3CH2NHCH3 has 2 carbons on N (2° amine); CH3CONH2 has C=O and two H on N (1° amide); CH3CON(CH3)2 has C=O and two methyls on N (3° amide)."
+      },
+      {
+        id: 124, mod: 9,
+        q: "Apply IUPAC nomenclature rules to name CH₃CH₂CH₂N(CH₃)CH₂CH₃:",
+        opts: [
+          "N-ethyl-N-methylpropan-1-amine (largest group is parent; other N-groups are alphabetical N-prefixes)",
+          "N-methyl-N-propyl-1-ethanamine",
+          "ethylmethylpropylamine (IUPAC name)",
+          "N,N-ethylmethylpropanamine"
+        ],
+        ans: 0,
+        rat: "The longest chain (propyl → propan-1-amine) forms the parent, while ethyl and methyl on N are written alphabetically as N-ethyl-N-methyl."
+      },
+      {
+        id: 125, mod: 9,
+        q: "What are the IUPAC and common names for C₆H₅NH₂ and H₂NCONH₂?",
+        opts: [
+          "C6H5NH2 = aniline (benzenamine); H2NCONH2 = urea (carbonic diamide)",
+          "C6H5NH2 = benzamide; H2NCONH2 = acetanilide",
+          "C6H5NH2 = phenol; H2NCONH2 = formamide",
+          "C6H5NH2 = pyridine; H2NCONH2 = niacinamide"
+        ],
+        ans: 0,
+        rat: "Aniline (C6H5NH2) is the accepted IUPAC name for aminobenzene; urea (H2NCONH2) is the major nitrogenous waste measured in BUN tests."
+      },
+      {
+        id: 126, mod: 9,
+        q: "Give the correct IUPAC name for CH₃CH₂CONHCH₂CH₃:",
+        opts: [
+          "N-ethylpropanamide",
+          "N-propylethanamide",
+          "ethyl propanamide (two words)",
+          "N-ethyl-1-propanamide"
+        ],
+        ans: 0,
+        rat: "The 3-carbon carbonyl acid portion gives propanamide (C1 = C=O, no locant), and the ethyl group on nitrogen is prefixed with N-."
+      },
+      {
+        id: 127, mod: 9,
+        q: "In a polyfunctional compound containing both an amine (–NH₂) and a hydroxyl (–OH) group, such as H₂NCH₂CH₂OH (ethanolamine), which group takes suffix priority and what is the IUPAC name?",
+        opts: [
+          "Alcohol outranks amine (-ol suffix); –NH2 becomes the prefix 'amino-' → 2-aminoethanol",
+          "Amine outranks alcohol (-amine suffix); 2-hydroxyethanamine",
+          "Both become suffixes: ethan-1-ol-2-amine",
+          "Named as an amide: ethanamide"
+        ],
+        ans: 0,
+        rat: "In IUPAC priority, alcohols (-ol) outrank amines (-amine), so –OH gets C1 and –NH2 is named as the amino- prefix."
+      },
+      {
+        id: 128, mod: 9,
+        q: "Why do Amines (1° and 2°) have lower boiling points than Alcohols of similar molar mass?",
+        opts: [
+          "Nitrogen is less electronegative than oxygen, so N–H···N hydrogen bonds are weaker than O–H···O hydrogen bonds",
+          "Amines cannot form any hydrogen bonds",
+          "Alcohols have lower molar masses than amines",
+          "Amines are ionic solids at room temperature"
+        ],
+        ans: 0,
+        rat: "Because N is less electronegative than O, N–H bonds are less polar and form weaker hydrogen bonds than O–H."
+      },
+      {
+        id: 129, mod: 9,
+        q: "Rank these five compounds of similar molar mass (~59–60 g/mol) from LOWEST boiling point to HIGHEST boiling point: Trimethylamine (3°), N-methylethanamine (2°), Propan-1-amine (1°), Propan-1-ol, Ethanamide:",
+        opts: [
+          "Trimethylamine (3 °C) < N-methylethanamine (37 °C) < Propan-1-amine (48 °C) < Propan-1-ol (97 °C) < Ethanamide (221 °C)",
+          "Ethanamide < Propan-1-ol < Propan-1-amine < N-methylethanamine < Trimethylamine",
+          "Propan-1-amine < N-methylethanamine < Trimethylamine < Ethanamide < Propan-1-ol",
+          "Trimethylamine < Propan-1-ol < Ethanamide < Propan-1-amine < N-methylethanamine"
+        ],
+        ans: 0,
+        rat: "3° amines have 0 N–H bonds (3 °C) < 2° amines with 1 N–H (37 °C) < 1° amines with 2 N–H (48 °C) < alcohols with O–H (97 °C) < strongly polar H-bonded amides (221 °C)."
+      },
+      {
+        id: 130, mod: 9,
+        q: "Why are many pharmaceutical amine drugs (such as diphenhydramine HCl) formulated and sold as hydrochloride salts (R–NH₃⁺ Cl⁻)?",
+        opts: [
+          "Reacting the basic amine with HCl converts it into an ionic ammonium salt that is much more water-soluble in the body",
+          "To convert the amine into a carboxylic acid",
+          "To make the drug completely insoluble in blood",
+          "To remove the nitrogen atom from the drug"
+        ],
+        ans: 0,
+        rat: "Neutral larger amines are poorly water-soluble, whereas protonated ammonium chloride salts (R–NH3⁺Cl⁻) dissolve readily in aqueous fluids."
+      },
+      {
+        id: 131, mod: 9,
+        q: "Which common solvent is a tertiary amide with the formula HCON(CH₃)₂ (N,N-dimethylmethanamide)?",
+        opts: ["Dimethylformamide (DMF)", "Dimethyl sulfoxide (DMSO)", "Acetone", "Ethyl acetate"],
+        ans: 0,
+        rat: "HCON(CH3)2 is N,N-dimethylmethanamide, commonly known as dimethylformamide (DMF)."
+      },
+      {
+        id: 132, mod: 9,
+        q: "What type of chemical bond links amino acids together to form proteins in biological systems?",
+        opts: [
+          "Secondary amide (peptide) bonds: –CO–NH–",
+          "Ether linkages: –C–O–C–",
+          "Ester linkages: –COO–",
+          "Alkyne triple bonds: –C≡C–"
+        ],
+        ans: 0,
+        rat: "Proteins are polyamides formed when the carboxyl group of one amino acid condenses with the amino group of the next (–CO–NH–)."
+      },
+      {
+        id: 133, mod: 9,
+        q: "Match these clinical laboratory tests to the nitrogen functional groups they detect: (1) Biuret test, (2) Ninhydrin reaction, (3) Whiff (amine) test:",
+        opts: [
+          "(1) Peptide/amide bonds (violet with Cu²⁺ in alkali); (2) Free amino groups of amino acids (purple); (3) Releases fishy trimethylamine odor upon adding KOH to vaginal discharge",
+          "(1) Ketone bodies; (2) Reducing sugars; (3) Calcium ions",
+          "(1) Primary alcohols; (2) Carboxylic acids; (3) Esters",
+          "(1) BUN urea; (2) Chloride ions; (3) Hemoglobin"
+        ],
+        ans: 0,
+        rat: "Biuret detects peptide (amide) bonds, Ninhydrin detects free –NH2 groups, and the KOH whiff test volatilizes trimethylamine in bacterial vaginosis."
+      },
+      {
+        id: 134, mod: 9,
+        q: "How do sulfonamide ('sulfa') antibiotics inhibit bacterial growth in relation to 4-aminobenzoic acid (PABA)?",
+        opts: [
+          "Sulfa drugs structurally mimic PABA (H2NC6H4COOH) and competitively block bacteria from synthesizing folic acid",
+          "Sulfa drugs hydrolyze bacterial DNA directly",
+          "Sulfa drugs convert PABA into urea",
+          "Sulfa drugs dissolve bacterial cell lipids like acetone"
+        ],
+        ans: 0,
+        rat: "Bacteria use 4-aminobenzoic acid (PABA) to make folic acid; sulfonamides mimic PABA and inhibit that pathway."
+      },
+      {
+        id: 135, mod: 9,
+        q: "Which industrial synthetic polymer (used in fabrics, ropes, and surgical sutures) is a polyamide made from hexane-1,6-diamine and hexanedioic acid?",
+        opts: ["Nylon (nylon-6,6)", "Bakelite", "Polyethylene terephthalate (PET)", "Polystyrene"],
+        ans: 0,
+        rat: "Nylon-6,6 is a polyamide formed from a 6-carbon diamine (hexane-1,6-diamine) and a 6-carbon dicarboxylic acid (hexanedioic acid)."
+      }
+    ];
+
+    // =========================================================================
+    // STORAGE KEYS & APPLICATION STATE (SCOPED FOR INORG_Lec)
+    // =========================================================================
+    const BANK_STORAGE_KEY = 'inorg_lec_v1_question_bank';
+    const SESSION_STORAGE_KEY = 'inorg_lec_v1_session_state';
+
+    let questionBank = []; // Array of { id, mod, q, opts: [4], ans: 0..3, rat, custom?: boolean }
+    let session = {
+      mode: 'study',          // 'study' | 'exam'
+      moduleFilter: 'ALL',    // 'ALL' | '1'..'9' | 'FLAGGED' | 'MISSED'
+      subsetSize: 'ALL',      // 'ALL' | '25' | '50' | '100'
+      sessionOrder: [],       // Array of question IDs in active session order
+      optionOrders: {},       // { [questionId]: [0, 2, 1, 3] } permutation of option indices
+      currentIndex: 0,
+      answers: {},            // { [questionId]: originalOptionIndex (0..3) }
+      flagged: {},            // { [questionId]: true }
+      examSubmitted: false,
+      examStartTime: Date.now()
+    };
+
+    // =========================================================================
+    // UTILITY: FISHER-YATES SHUFFLE & DEEP CLONE
+    // =========================================================================
+    function cloneDefaultBank() {
+      return DEFAULT_QUESTIONS.map(item => ({
+        id: item.id,
+        mod: item.mod,
+        q: item.q,
+        opts: [...item.opts],
+        ans: item.ans,
+        rat: item.rat,
+        custom: false
+      }));
+    }
+
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // PERSISTENCE (LOCALSTORAGE)
+    // =========================================================================
+    function saveBank() {
+      try {
+        localStorage.setItem(BANK_STORAGE_KEY, JSON.stringify(questionBank));
+      } catch (e) {
+        console.warn('Could not save bank:', e);
+      }
+    }
+
+    function saveSession() {
+      try {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+      } catch (e) {
+        console.warn('Could not save session:', e);
+      }
+    }
+
+    function initAppData() {
+      try {
+        const savedBank = localStorage.getItem(BANK_STORAGE_KEY);
+        if (savedBank) {
+          const parsedBank = JSON.parse(savedBank);
+          if (Array.isArray(parsedBank) && parsedBank.length > 0) {
+            questionBank = parsedBank;
+          } else {
+            questionBank = cloneDefaultBank();
+          }
+        } else {
+          questionBank = cloneDefaultBank();
+        }
+      } catch (e) {
+        questionBank = cloneDefaultBank();
+      }
+
+      try {
+        const savedSession = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (savedSession) {
+          const parsedSession = JSON.parse(savedSession);
+          session = { ...session, ...parsedSession };
+        }
+      } catch (e) {
+        console.warn('Could not parse saved session:', e);
+      }
+
+      rebuildSessionOrder(false);
+    }
+
+    // =========================================================================
+    // SESSION ORDER & OPTION PERMUTATION ENGINE
+    // =========================================================================
+    function rebuildSessionOrder(shouldShuffleQuestions = false, shouldShuffleOptions = false) {
+      let candidates = [...questionBank];
+
+      if (session.moduleFilter === 'FLAGGED') {
+        candidates = candidates.filter(q => !!session.flagged[q.id]);
+      } else if (session.moduleFilter === 'MISSED') {
+        candidates = candidates.filter(q => session.answers[q.id] !== undefined && session.answers[q.id] !== q.ans);
+      } else if (session.moduleFilter !== 'ALL') {
+        const modNum = parseInt(session.moduleFilter, 10);
+        candidates = candidates.filter(q => q.mod === modNum);
+      }
+
+      if (shouldShuffleQuestions) {
+        candidates = fisherYatesShuffle(candidates);
+      } else if (session.sessionOrder && session.sessionOrder.length > 0) {
+        const orderMap = new Map();
+        session.sessionOrder.forEach((id, idx) => orderMap.set(id, idx));
+        candidates.sort((a, b) => {
+          const idxA = orderMap.has(a.id) ? orderMap.get(a.id) : 999999 + a.id;
+          const idxB = orderMap.has(b.id) ? orderMap.get(b.id) : 999999 + b.id;
+          return idxA - idxB;
+        });
+      }
+
+      if (session.subsetSize !== 'ALL') {
+        const limit = parseInt(session.subsetSize, 10);
+        if (!isNaN(limit) && candidates.length > limit) {
+          candidates = candidates.slice(0, limit);
+        }
+      }
+
+      session.sessionOrder = candidates.map(q => q.id);
+
+      questionBank.forEach(q => {
+        if (shouldShuffleOptions || !Array.isArray(session.optionOrders[q.id]) || session.optionOrders[q.id].length !== 4) {
+          session.optionOrders[q.id] = shouldShuffleOptions
+            ? fisherYatesShuffle([0, 1, 2, 3])
+            : [0, 1, 2, 3];
+        }
+      });
+
+      if (session.currentIndex >= session.sessionOrder.length) {
+        session.currentIndex = 0;
+      }
+
+      saveSession();
+    }
+
+    function getActiveSessionQuestions() {
+      const bankMap = new Map(questionBank.map(q => [q.id, q]));
+      return session.sessionOrder.map(id => bankMap.get(id)).filter(Boolean);
+    }
+
+    // =========================================================================
+    // DOM REFERENCES
+    // =========================================================================
+    const elModuleFilter = document.getElementById('moduleFilter');
+    const elSubsetSelect = document.getElementById('subsetSelect');
+    const elModeStudy = document.getElementById('modeStudy');
+    const elModeExam = document.getElementById('modeExam');
+    const elTotalBankBadge = document.getElementById('totalBankBadge');
+    const elNavBadge = document.getElementById('navBadge');
+    const elTopProgressBar = document.getElementById('topProgressBar');
+
+    const elStatAnswered = document.getElementById('statAnswered');
+    const elStatTotal = document.getElementById('statTotal');
+    const elStatScoreWrap = document.getElementById('statScoreWrap');
+    const elStatCorrect = document.getElementById('statCorrect');
+    const elStatPercent = document.getElementById('statPercent');
+    const elStatFlagged = document.getElementById('statFlagged');
+
+    const elExamTimerWrap = document.getElementById('examTimerWrap');
+    const elExamTimerDisplay = document.getElementById('examTimerDisplay');
+    const elBtnSubmitExam = document.getElementById('btnSubmitExam');
+
+    const elNavigatorPanel = document.getElementById('navigatorPanel');
+    const elNavigatorGrid = document.getElementById('navigatorGrid');
+
+    const elQuestionCard = document.getElementById('questionCard');
+    const elQNumberBadge = document.getElementById('qNumberBadge');
+    const elQModuleTag = document.getElementById('qModuleTag');
+    const elQCustomTag = document.getElementById('qCustomTag');
+    const elBtnFlagQuestion = document.getElementById('btnFlagQuestion');
+    const elFlagIcon = document.getElementById('flagIcon');
+    const elFlagText = document.getElementById('flagText');
+    const elQStem = document.getElementById('qStem');
+    const elOptionsContainer = document.getElementById('optionsContainer');
+    const elRationaleBox = document.getElementById('rationaleBox');
+    const elRationaleHeader = document.getElementById('rationaleHeader');
+    const elRationaleText = document.getElementById('rationaleText');
+
+    const elBtnPrev = document.getElementById('btnPrev');
+    const elBtnNext = document.getElementById('btnNext');
+    const elResultsSection = document.getElementById('resultsSection');
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function updateHeaderAndStats() {
+      const activeList = getActiveSessionQuestions();
+      const totalSession = activeList.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let flaggedCount = 0;
+
+      activeList.forEach(q => {
+        if (session.answers[q.id] !== undefined) {
+          answeredCount++;
+          if (session.answers[q.id] === q.ans) correctCount++;
+        }
+        if (session.flagged[q.id]) flaggedCount++;
+      });
+
+      const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      elTotalBankBadge.textContent = questionBank.length;
+      document.getElementById('tabBankCount').textContent = questionBank.length;
+      elStatAnswered.textContent = answeredCount;
+      elStatTotal.textContent = totalSession;
+      elStatCorrect.textContent = correctCount;
+      elStatPercent.textContent = `${pct}%`;
+      elStatFlagged.textContent = flaggedCount;
+      elNavBadge.textContent = `${answeredCount}/${totalSession}`;
+
+      const progressPct = totalSession > 0 ? (answeredCount / totalSession) * 100 : 0;
+      elTopProgressBar.style.width = `${progressPct}%`;
+
+      if (session.mode === 'exam' && !session.examSubmitted) {
+        elStatScoreWrap.classList.add('hidden');
+      } else {
+        elStatScoreWrap.classList.remove('hidden');
+      }
+
+      elModuleFilter.value = session.moduleFilter;
+      elSubsetSelect.value = session.subsetSize;
+
+      if (session.mode === 'study') {
+        elModeStudy.className = 'py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-brand-900 shadow-sm';
+        elModeExam.className = 'py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        elExamTimerWrap.classList.add('hidden');
+        elExamTimerWrap.classList.remove('flex');
+        elBtnSubmitExam.textContent = 'Score Summary';
+      } else {
+        elModeExam.className = 'py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-brand-900 shadow-sm';
+        elModeStudy.className = 'py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        elExamTimerWrap.classList.remove('hidden');
+        elExamTimerWrap.classList.add('flex');
+        elBtnSubmitExam.textContent = session.examSubmitted ? 'View Results' : 'Submit Exam';
+      }
+    }
+
+    function renderNavigatorGrid() {
+      const list = getActiveSessionQuestions();
+      elNavigatorGrid.innerHTML = '';
+
+      list.forEach((q, idx) => {
+        const userAns = session.answers[q.id];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.ans;
+        const isFlagged = !!session.flagged[q.id];
+        const isCurrent = idx === session.currentIndex;
+
+        let btnStyle = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+        if (isAnswered) {
+          if (session.mode === 'exam' && !session.examSubmitted) {
+            btnStyle = 'bg-brand-600 text-white border-brand-700';
+          } else {
+            btnStyle = isCorrect
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-rose-500 text-white border-rose-600';
+          }
+        }
+
+        const ringClass = isCurrent ? 'ring-2 ring-offset-1 ring-brand-900 font-extrabold' : 'font-semibold';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `relative py-1.5 rounded-lg text-xs border transition ${btnStyle} ${ringClass}`;
+        btn.textContent = idx + 1;
+
+        if (isFlagged) {
+          const dot = document.createElement('span');
+          dot.className = 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          session.currentIndex = idx;
+          saveSession();
+          renderQuestion();
+          renderNavigatorGrid();
+        });
+
+        elNavigatorGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const list = getActiveSessionQuestions();
+
+      if (list.length === 0) {
+        elQNumberBadge.textContent = '0 Items';
+        elQModuleTag.textContent = 'Filter Empty';
+        elQCustomTag.classList.add('hidden');
+        elQStem.textContent = 'No questions match this filter! Switch back to "All Topics" to continue.';
+        elOptionsContainer.innerHTML = '';
+        elRationaleBox.classList.add('hidden');
+        elBtnPrev.disabled = true;
+        elBtnNext.disabled = true;
+        return;
+      }
+
+      elBtnNext.disabled = false;
+      if (session.currentIndex >= list.length) session.currentIndex = 0;
+      if (session.currentIndex < 0) session.currentIndex = 0;
+
+      const q = list[session.currentIndex];
+      const userAns = session.answers[q.id];
+      const isAnswered = userAns !== undefined;
+      const showFeedback = (session.mode === 'study' && isAnswered) || (session.mode === 'exam' && session.examSubmitted);
+      const perm = session.optionOrders[q.id] || [0, 1, 2, 3];
+
+      elQNumberBadge.textContent = `Question ${session.currentIndex + 1} of ${list.length} (Bank #${q.id})`;
+      elQModuleTag.textContent = MODULES[q.mod] || `Topic ${q.mod}`;
+
+      if (q.custom) {
+        elQCustomTag.classList.remove('hidden');
+      } else {
+        elQCustomTag.classList.add('hidden');
+      }
+
+      elQStem.textContent = q.q;
+
+      if (session.flagged[q.id]) {
+        elFlagIcon.textContent = '★';
+        elFlagText.textContent = 'Flagged';
+        elBtnFlagQuestion.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50 text-amber-800 transition flex items-center gap-1';
+      } else {
+        elFlagIcon.textContent = '☆';
+        elFlagText.textContent = 'Flag';
+        elBtnFlagQuestion.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-600 transition flex items-center gap-1';
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      elOptionsContainer.innerHTML = '';
+      let displayedCorrectLetter = 'A';
+
+      perm.forEach((origOptIdx, displayIdx) => {
+        const optText = q.opts[origOptIdx];
+        const isSelected = userAns === origOptIdx;
+        const isCorrectOpt = q.ans === origOptIdx;
+        if (isCorrectOpt) displayedCorrectLetter = letters[displayIdx];
+
+        let cardClass = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
+        let badgeClass = 'bg-slate-100 text-slate-700 border-slate-300';
+        let statusIcon = '';
+
+        if (showFeedback) {
+          if (isCorrectOpt) {
+            cardClass = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 font-semibold';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+            statusIcon = '<span class="ml-auto text-xs font-extrabold text-emerald-700 flex-shrink-0">✓ Correct</span>';
+          } else if (isSelected && !isCorrectOpt) {
+            cardClass = 'border-rose-500 bg-rose-50/80 text-rose-950';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+            statusIcon = '<span class="ml-auto text-xs font-extrabold text-rose-700 flex-shrink-0">✕ Your Pick</span>';
+          } else {
+            cardClass = 'border-slate-200 bg-slate-50/50 text-slate-500';
+          }
+        } else if (isSelected) {
+          cardClass = 'border-brand-600 bg-brand-50 text-brand-950 font-semibold ring-1 ring-brand-600';
+          badgeClass = 'bg-brand-900 text-white border-brand-900';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 ${cardClass}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border flex-shrink-0 flex items-center justify-center text-xs font-extrabold ${badgeClass}">
+            ${letters[displayIdx]}
+          </span>
+          <span class="text-sm sm:text-[15px] leading-snug pt-0.5">${escapeHtml(optText)}</span>
+          ${statusIcon}
+        `;
+
+        btn.addEventListener('click', () => {
+          if (session.mode === 'exam' && session.examSubmitted) return;
+          session.answers[q.id] = origOptIdx;
+          saveSession();
+          updateHeaderAndStats();
+          renderQuestion();
+          renderNavigatorGrid();
+        });
+
+        elOptionsContainer.appendChild(btn);
+      });
+
+      if (showFeedback) {
+        const gotItRight = userAns === q.ans;
+        elRationaleBox.classList.remove('hidden');
+        if (userAns === undefined) {
+          elRationaleBox.className = 'rounded-2xl p-4 border border-amber-200 bg-amber-50 text-sm leading-relaxed space-y-1.5';
+          elRationaleHeader.innerHTML = `<span class="text-amber-800">Unanswered · Correct Answer: ${displayedCorrectLetter}</span>`;
+        } else if (gotItRight) {
+          elRationaleBox.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 text-sm leading-relaxed space-y-1.5';
+          elRationaleHeader.innerHTML = `<span class="text-emerald-800">✓ Correct! (${displayedCorrectLetter})</span>`;
+        } else {
+          elRationaleBox.className = 'rounded-2xl p-4 border border-rose-200 bg-rose-50 text-sm leading-relaxed space-y-1.5';
+          elRationaleHeader.innerHTML = `<span class="text-rose-800">✕ Incorrect · Correct Answer is ${displayedCorrectLetter}</span>`;
+        }
+        elRationaleText.textContent = q.rat || 'No rationale provided.';
+      } else {
+        elRationaleBox.classList.add('hidden');
+      }
+
+      elBtnPrev.disabled = session.currentIndex === 0;
+      elBtnNext.textContent = session.currentIndex === list.length - 1 ? 'Finish →' : 'Next →';
+    }
+
+    function showResultsSummary() {
+      const activeList = getActiveSessionQuestions();
+      let totalCorrect = 0;
+      const modStats = {};
+      for (let m = 1; m <= 9; m++) {
+        modStats[m] = { total: 0, correct: 0 };
+      }
+
+      activeList.forEach(q => {
+        if (!modStats[q.mod]) modStats[q.mod] = { total: 0, correct: 0 };
+        modStats[q.mod].total++;
+        const ans = session.answers[q.id];
+        if (ans !== undefined && ans === q.ans) {
+          totalCorrect++;
+          modStats[q.mod].correct++;
+        }
+      });
+
+      const totalItems = activeList.length;
+      const pct = totalItems > 0 ? Math.round((totalCorrect / totalItems) * 100) : 0;
+
+      document.getElementById('resScoreFraction').textContent = `${totalCorrect} / ${totalItems}`;
+      const elResPct = document.getElementById('resPercentage');
+      const elResBadge = document.getElementById('resRatingBadge');
+      elResPct.textContent = `${pct}%`;
+
+      if (pct >= 75) {
+        elResPct.className = 'text-2xl font-extrabold text-emerald-600';
+        elResBadge.textContent = 'PASSED (≥75% Benchmark)';
+        elResBadge.className = 'text-[11px] font-bold uppercase text-emerald-700';
+      } else {
+        elResPct.className = 'text-2xl font-extrabold text-amber-600';
+        elResBadge.textContent = 'KEEP STUDYING (<75%)';
+        elResBadge.className = 'text-[11px] font-bold uppercase text-amber-700';
+      }
+
+      const breakdownContainer = document.getElementById('moduleBreakdownList');
+      breakdownContainer.innerHTML = '';
+
+      for (let m = 1; m <= 9; m++) {
+        const s = modStats[m];
+        if (!s || s.total === 0) continue;
+        const mPct = Math.round((s.correct / s.total) * 100);
+        const barColor = mPct >= 75 ? 'bg-emerald-500' : mPct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs font-bold">
+            <span class="text-slate-800 truncate">${MODULES[m]}</span>
+            <span class="text-slate-900 flex-shrink-0">${s.correct}/${s.total} (${mPct}%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+            <div class="h-full ${barColor} rounded-full" style="width: ${mPct}%"></div>
+          </div>
+        `;
+        breakdownContainer.appendChild(card);
+      }
+
+      elQuestionCard.classList.add('hidden');
+      elResultsSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // CUSTOM CONFIRM MODAL
+    // =========================================================================
+    let pendingConfirmAction = null;
+    const elConfirmBanner = document.getElementById('confirmBanner');
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      pendingConfirmAction = onConfirm;
+      elConfirmBanner.classList.remove('hidden');
+    }
+
+    document.getElementById('confirmCancel').addEventListener('click', () => {
+      elConfirmBanner.classList.add('hidden');
+      pendingConfirmAction = null;
+    });
+
+    document.getElementById('confirmProceed').addEventListener('click', () => {
+      elConfirmBanner.classList.add('hidden');
+      if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+      pendingConfirmAction = null;
+    });
+
+    // =========================================================================
+    // SHUFFLE & RESET MODAL HANDLERS
+    // =========================================================================
+    const elResetModal = document.getElementById('resetModal');
+
+    document.getElementById('btnOpenResetMenu').addEventListener('click', () => {
+      elResetModal.classList.remove('hidden');
+    });
+
+    document.getElementById('closeResetModal').addEventListener('click', () => {
+      elResetModal.classList.add('hidden');
+    });
+
+    function executeResetAndShuffleAll() {
+      session.answers = {};
+      session.flagged = {};
+      session.examSubmitted = false;
+      session.examStartTime = Date.now();
+      session.currentIndex = 0;
+      if (session.moduleFilter === 'MISSED' || session.moduleFilter === 'FLAGGED') {
+        session.moduleFilter = 'ALL';
+      }
+      rebuildSessionOrder(true, true);
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+      showToast('Reset & shuffled all questions and A/B/C/D choices!');
+    }
+
+    document.getElementById('actResetAndShuffleAll').addEventListener('click', () => {
+      elResetModal.classList.add('hidden');
+      executeResetAndShuffleAll();
+    });
+
+    document.getElementById('actShuffleChoicesOnly').addEventListener('click', () => {
+      elResetModal.classList.add('hidden');
+      rebuildSessionOrder(false, true);
+      renderQuestion();
+      showToast('Shuffled A/B/C/D option order!');
+    });
+
+    document.getElementById('actResetAnswersOnly').addEventListener('click', () => {
+      elResetModal.classList.add('hidden');
+      session.answers = {};
+      session.examSubmitted = false;
+      session.examStartTime = Date.now();
+      session.currentIndex = 0;
+      saveSession();
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+      showToast('Cleared answers while preserving question order.');
+    });
+
+    document.getElementById('btnShuffleFromResults').addEventListener('click', executeResetAndShuffleAll);
+
+    // =========================================================================
+    // MANAGE QUESTION BANK MODAL (ADD / EDIT / REPLACE / IMPORT / EXPORT)
+    // =========================================================================
+    const elManageModal = document.getElementById('manageModal');
+    const elTabAddEdit = document.getElementById('tabAddEdit');
+    const elTabBrowseBank = document.getElementById('tabBrowseBank');
+    const elTabImportExport = document.getElementById('tabImportExport');
+
+    const elQuestionEditorForm = document.getElementById('questionEditorForm');
+    const elBrowseBankPane = document.getElementById('browseBankPane');
+    const elImportExportPane = document.getElementById('importExportPane');
+
+    function switchManageTab(tab) {
+      [elTabAddEdit, elTabBrowseBank, elTabImportExport].forEach(btn => {
+        btn.className = 'px-4 py-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800';
+      });
+      elQuestionEditorForm.classList.add('hidden');
+      elBrowseBankPane.classList.add('hidden');
+      elImportExportPane.classList.add('hidden');
+
+      if (tab === 'add') {
+        elTabAddEdit.className = 'px-4 py-2 text-xs sm:text-sm font-extrabold border-b-2 border-brand-700 text-brand-900';
+        elQuestionEditorForm.classList.remove('hidden');
+      } else if (tab === 'browse') {
+        elTabBrowseBank.className = 'px-4 py-2 text-xs sm:text-sm font-extrabold border-b-2 border-brand-700 text-brand-900';
+        elBrowseBankPane.classList.remove('hidden');
+        renderBankBrowserList();
+      } else if (tab === 'io') {
+        elTabImportExport.className = 'px-4 py-2 text-xs sm:text-sm font-extrabold border-b-2 border-brand-700 text-brand-900';
+        elImportExportPane.classList.remove('hidden');
+      }
+    }
+
+    function openAddQuestionMode() {
+      document.getElementById('editQuestionId').value = '';
+      document.getElementById('editingBanner').classList.add('hidden');
+      document.getElementById('btnSaveQuestionForm').textContent = 'Add New Question to Bank';
+      document.getElementById('inpModule').value = session.moduleFilter >= '1' && session.moduleFilter <= '9' ? session.moduleFilter : '1';
+      document.getElementById('inpPrompt').value = '';
+      document.getElementById('inpOpt0').value = '';
+      document.getElementById('inpOpt1').value = '';
+      document.getElementById('inpOpt2').value = '';
+      document.getElementById('inpOpt3').value = '';
+      document.getElementById('inpRationale').value = '';
+      document.querySelector('input[name="correctOpt"][value="0"]').checked = true;
+      switchManageTab('add');
+      elManageModal.classList.remove('hidden');
+    }
+
+    function openEditQuestionMode(questionObj) {
+      document.getElementById('editQuestionId').value = String(questionObj.id);
+      document.getElementById('editingBanner').classList.remove('hidden');
+      document.getElementById('editingBannerText').textContent = `Editing / Replacing Question #${questionObj.id}`;
+      document.getElementById('btnSaveQuestionForm').textContent = 'Replace / Update Question';
+      document.getElementById('inpModule').value = String(questionObj.mod);
+      document.getElementById('inpPrompt').value = questionObj.q;
+      document.getElementById('inpOpt0').value = questionObj.opts[0] || '';
+      document.getElementById('inpOpt1').value = questionObj.opts[1] || '';
+      document.getElementById('inpOpt2').value = questionObj.opts[2] || '';
+      document.getElementById('inpOpt3').value = questionObj.opts[3] || '';
+      document.getElementById('inpRationale').value = questionObj.rat || '';
+      const radio = document.querySelector(`input[name="correctOpt"][value="${questionObj.ans}"]`);
+      if (radio) radio.checked = true;
+      switchManageTab('add');
+      elManageModal.classList.remove('hidden');
+    }
+
+    document.getElementById('btnOpenManage').addEventListener('click', openAddQuestionMode);
+    document.getElementById('closeManageModal').addEventListener('click', () => {
+      elManageModal.classList.add('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    document.getElementById('btnQuickEditCurrent').addEventListener('click', () => {
+      const list = getActiveSessionQuestions();
+      if (!list.length) return;
+      openEditQuestionMode(list[session.currentIndex]);
+    });
+
+    document.getElementById('btnCancelEditMode').addEventListener('click', openAddQuestionMode);
+    elTabAddEdit.addEventListener('click', () => switchManageTab('add'));
+    elTabBrowseBank.addEventListener('click', () => switchManageTab('browse'));
+    elTabImportExport.addEventListener('click', () => switchManageTab('io'));
+
+    elQuestionEditorForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editIdRaw = document.getElementById('editQuestionId').value;
+      const mod = parseInt(document.getElementById('inpModule').value, 10);
+      const qText = document.getElementById('inpPrompt').value.trim();
+      const opts = [
+        document.getElementById('inpOpt0').value.trim(),
+        document.getElementById('inpOpt1').value.trim(),
+        document.getElementById('inpOpt2').value.trim(),
+        document.getElementById('inpOpt3').value.trim()
+      ];
+      const ans = parseInt(document.querySelector('input[name="correctOpt"]:checked').value, 10);
+      const rat = document.getElementById('inpRationale').value.trim();
+
+      if (!qText || opts.some(o => !o)) return;
+
+      if (editIdRaw) {
+        const targetId = parseInt(editIdRaw, 10);
+        const idx = questionBank.findIndex(item => item.id === targetId);
+        if (idx !== -1) {
+          questionBank[idx] = { id: targetId, mod, q: qText, opts, ans, rat, custom: true };
+          delete session.answers[targetId];
+          session.optionOrders[targetId] = [0, 1, 2, 3];
+          saveBank();
+          saveSession();
+          showToast(`Question #${targetId} replaced!`);
+          openAddQuestionMode();
+        }
+      } else {
+        const maxId = questionBank.reduce((m, item) => Math.max(m, item.id), 0);
+        const newId = maxId + 1;
+        questionBank.push({ id: newId, mod, q: qText, opts, ans, rat, custom: true });
+        session.optionOrders[newId] = [0, 1, 2, 3];
+        if (session.moduleFilter === 'ALL' || parseInt(session.moduleFilter, 10) === mod) {
+          session.sessionOrder.push(newId);
+        }
+        saveBank();
+        saveSession();
+        showToast(`Added new Question #${newId}!`);
+        openAddQuestionMode();
+      }
+      updateHeaderAndStats();
+    });
+
+    function renderBankBrowserList() {
+      const search = document.getElementById('bankSearchInput').value.toLowerCase().trim();
+      const modFilter = document.getElementById('bankModFilter').value;
+      const container = document.getElementById('bankListContainer');
+      container.innerHTML = '';
+
+      const filtered = questionBank.filter(item => {
+        const matchesMod = modFilter === 'ALL' || item.mod === parseInt(modFilter, 10);
+        const matchesText = !search ||
+          item.q.toLowerCase().includes(search) ||
+          item.opts.some(o => o.toLowerCase().includes(search)) ||
+          String(item.id) === search;
+        return matchesMod && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">No matching questions found.</p>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+        row.innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-[11px] font-bold">#${item.id}</span>
+              <span class="text-[11px] font-semibold text-brand-700">${MODULES[item.mod]}</span>
+              ${item.custom ? '<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">Edited/Custom</span>' : ''}
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-800 line-clamp-2">${escapeHtml(item.q)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" class="btn-edit-item px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-200">
+              Edit / Replace
+            </button>
+            <button type="button" class="btn-del-item px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">
+              Delete
+            </button>
+          </div>
+        `;
+
+        row.querySelector('.btn-edit-item').addEventListener('click', () => openEditQuestionMode(item));
+        row.querySelector('.btn-del-item').addEventListener('click', () => {
+          if (questionBank.length <= 1) {
+            showToast('Cannot delete the last remaining question.');
+            return;
+          }
+          openConfirm(
+            `Delete Question #${item.id}?`,
+            'This will remove the question from your bank until you restore defaults.',
+            () => {
+              questionBank = questionBank.filter(q => q.id !== item.id);
+              session.sessionOrder = session.sessionOrder.filter(id => id !== item.id);
+              delete session.answers[item.id];
+              delete session.flagged[item.id];
+              saveBank();
+              saveSession();
+              renderBankBrowserList();
+              updateHeaderAndStats();
+              showToast(`Deleted Question #${item.id}.`);
+            }
+          );
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    document.getElementById('bankSearchInput').addEventListener('input', renderBankBrowserList);
+    document.getElementById('bankModFilter').addEventListener('change', renderBankBrowserList);
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const dataStr = JSON.stringify(questionBank, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'INORG_Lec_Question_Bank.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported INORG_Lec_Question_Bank.json');
+    });
+
+    document.getElementById('importJsonFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('importJsonText').value = ev.target.result;
+      };
+      reader.readAsText(file);
+    });
+
+    function processJsonImport(replaceEntireBank) {
+      const raw = document.getElementById('importJsonText').value.trim();
+      if (!raw) {
+        showToast('Paste JSON or choose a .json file first.');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error('JSON must be a non-empty array of question objects.');
+        }
+
+        const sanitized = parsed.map((item, idx) => {
+          if (!item.q || !Array.isArray(item.opts) || item.opts.length !== 4 || typeof item.ans !== 'number') {
+            throw new Error(`Invalid format at item ${idx + 1}. Required: q, opts[4], ans(0-3).`);
+          }
+          return {
+            id: idx + 1,
+            mod: (item.mod >= 1 && item.mod <= 9) ? parseInt(item.mod, 10) : 1,
+            q: String(item.q).trim(),
+            opts: item.opts.map(o => String(o).trim()),
+            ans: Math.min(3, Math.max(0, parseInt(item.ans, 10))),
+            rat: item.rat ? String(item.rat).trim() : '',
+            custom: true
+          };
+        });
+
+        if (replaceEntireBank) {
+          questionBank = sanitized;
+          session.answers = {};
+          session.flagged = {};
+          session.optionOrders = {};
+          session.sessionOrder = [];
+          session.currentIndex = 0;
+        } else {
+          let nextId = questionBank.reduce((m, item) => Math.max(m, item.id), 0) + 1;
+          sanitized.forEach(item => {
+            item.id = nextId++;
+            questionBank.push(item);
+          });
+        }
+
+        saveBank();
+        rebuildSessionOrder(false, false);
+        updateHeaderAndStats();
+        renderQuestion();
+        renderNavigatorGrid();
+        document.getElementById('importJsonText').value = '';
+        showToast(`${replaceEntireBank ? 'Replaced bank with' : 'Appended'} ${sanitized.length} questions!`);
+      } catch (err) {
+        showToast('Import Error: ' + err.message);
+      }
+    }
+
+    document.getElementById('btnImportAppend').addEventListener('click', () => processJsonImport(false));
+    document.getElementById('btnImportReplaceAll').addEventListener('click', () => {
+      openConfirm(
+        'Replace Entire Question Bank?',
+        'This will overwrite all current questions with the imported JSON list.',
+        () => processJsonImport(true)
+      );
+    });
+
+    document.getElementById('btnRestoreDefaultBank').addEventListener('click', () => {
+      openConfirm(
+        'Restore Default 135 Questions?',
+        'This will erase all custom edits/additions and restore the original 135-item INORG_Lec bank.',
+        () => {
+          questionBank = cloneDefaultBank();
+          session.answers = {};
+          session.flagged = {};
+          session.optionOrders = {};
+          session.sessionOrder = [];
+          session.moduleFilter = 'ALL';
+          session.subsetSize = 'ALL';
+          session.currentIndex = 0;
+          saveBank();
+          rebuildSessionOrder(false, false);
+          updateHeaderAndStats();
+          renderQuestion();
+          renderNavigatorGrid();
+          showToast('Restored original 135-item INORG_Lec bank!');
+        }
+      );
+    });
+
+    // =========================================================================
+    // MAIN FILTER, NAVIGATION & TIMER EVENTS
+    // =========================================================================
+    elModuleFilter.addEventListener('change', (e) => {
+      session.moduleFilter = e.target.value;
+      session.currentIndex = 0;
+      rebuildSessionOrder(false, false);
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    elSubsetSelect.addEventListener('change', (e) => {
+      session.subsetSize = e.target.value;
+      session.currentIndex = 0;
+      rebuildSessionOrder(true, false);
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    elModeStudy.addEventListener('click', () => {
+      session.mode = 'study';
+      saveSession();
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    elModeExam.addEventListener('click', () => {
+      session.mode = 'exam';
+      if (!session.examStartTime) session.examStartTime = Date.now();
+      saveSession();
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    document.getElementById('btnToggleNav').addEventListener('click', () => {
+      elNavigatorPanel.classList.toggle('hidden');
+      renderNavigatorGrid();
+    });
+
+    elBtnFlagQuestion.addEventListener('click', () => {
+      const list = getActiveSessionQuestions();
+      if (!list.length) return;
+      const q = list[session.currentIndex];
+      if (session.flagged[q.id]) {
+        delete session.flagged[q.id];
+      } else {
+        session.flagged[q.id] = true;
+      }
+      saveSession();
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    elBtnPrev.addEventListener('click', () => {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        saveSession();
+        renderQuestion();
+        renderNavigatorGrid();
+      }
+    });
+
+    elBtnNext.addEventListener('click', () => {
+      const list = getActiveSessionQuestions();
+      if (session.currentIndex < list.length - 1) {
+        session.currentIndex++;
+        saveSession();
+        renderQuestion();
+        renderNavigatorGrid();
+      } else {
+        if (session.mode === 'exam' && !session.examSubmitted) {
+          session.examSubmitted = true;
+          saveSession();
+          updateHeaderAndStats();
+        }
+        showResultsSummary();
+      }
+    });
+
+    elBtnSubmitExam.addEventListener('click', () => {
+      const activeList = getActiveSessionQuestions();
+      if (session.mode === 'exam' && !session.examSubmitted) {
+        const answeredCount = activeList.filter(q => session.answers[q.id] !== undefined).length;
+        openConfirm(
+          'Submit Timed Exam?',
+          `You have answered ${answeredCount} of ${activeList.length} items in this session. Submitting will grade all items and reveal rationales.`,
+          () => {
+            session.examSubmitted = true;
+            saveSession();
+            updateHeaderAndStats();
+            showResultsSummary();
+          }
+        );
+      } else {
+        showResultsSummary();
+      }
+    });
+
+    document.getElementById('btnBackToQuestions').addEventListener('click', () => {
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    document.getElementById('btnFilterMissed').addEventListener('click', () => {
+      session.moduleFilter = 'MISSED';
+      session.subsetSize = 'ALL';
+      session.currentIndex = 0;
+      rebuildSessionOrder(false, false);
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    document.getElementById('btnDownloadApp').addEventListener('click', () => {
+      const docClone = document.documentElement.cloneNode(true);
+      const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'INORG_Lec_Question_Bank_Simulator.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded standalone HTML file!');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!elConfirmBanner.classList.contains('hidden') || !elManageModal.classList.contains('hidden') || !elResetModal.classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight') elBtnNext.click();
+      if (e.key === 'ArrowLeft') elBtnPrev.click();
+    });
+
+    let touchStartX = 0;
+    elQuestionCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    elQuestionCard.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 65) {
+        if (diff < 0) elBtnNext.click();
+        else elBtnPrev.click();
+      }
+    }, { passive: true });
+
+    setInterval(() => {
+      if (session.mode === 'exam' && !session.examSubmitted) {
+        const elapsedSec = Math.floor((Date.now() - session.examStartTime) / 1000);
+        const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+        const secs = String(elapsedSec % 60).padStart(2, '0');
+        elExamTimerDisplay.textContent = `${mins}:${secs}`;
+      }
+    }, 1000);
+
+    // =========================================================================
+    // BOOTSTRAP APP
+    // =========================================================================
+    initAppData();
+    updateHeaderAndStats();
+    renderQuestion();
+    renderNavigatorGrid();
+  </script>
+</body>
+</html>
